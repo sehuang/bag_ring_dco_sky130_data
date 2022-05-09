@@ -1,0 +1,70 @@
+dut_class: xbase.layout.mos.top.GenericWrapper
+exact_cell_names: [AA_dco_matrix]
+impl_cell: AA_dco_matrix
+impl_lib: AAAFOO_TEST_DCOCELLS
+lay_class: bag.layout.util.IPMarginTemplate
+layout_type: GDS
+lef_config:
+  detail_layers: [3, 4, 5]
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+name_prefix: sky130
+name_suffix: ''
+params:
+  cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
+  draw_taps: true
+  params:
+    rows: 3
+    cols: 3
+    stages:  3
+    seg: 2
+    wn: 84
+    wp: 110
+    show_pins: true
+    dummy_ring: true
+    group_parity: False
+    pinfo:
+      tile_specs:
+        abut_list: []
+        arr_info:
+          lch: 30
+          ridx_n: 0
+          ridx_p: -1
+          top_layer: 4
+          tr_spaces: {}
+          tr_widths:
+            sig: {2: 1}
+            sup: {2: 2}
+        place_info:
+          unit_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: true
+      tiles:
+      - {name: unit_tile}
+    tile0: 0
+    tile1: 1
+    tile_vdd: 2
+    tile_vss: 0
+    unit_params:
+      active_low: true
+      oai_params: {diff_out: true}
+      tinv_params:
+        sig_locs: {en: 5, enb: 8}
+root_dir: gen_outputs/ring_dco_stdcells/AA_dco_matrix
