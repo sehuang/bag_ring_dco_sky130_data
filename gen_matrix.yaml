@@ -23,6 +23,15 @@ params:
     show_pins: true
     dummy_ring: true
     group_parity: False
+    buffered: true
+    stages_to_buffer: [0]
+    buff_size: 16 #NOTE: Don't touch for now to avoid metal collision errors
+
+    buff_params:
+      show_pins: false
+      seg_list: [2,2]
+      export_pins: False # Figure out a way to use this later
+
     pinfo:
       tile_specs:
         abut_list: []
