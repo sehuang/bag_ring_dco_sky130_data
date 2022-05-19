@@ -15,17 +15,21 @@ params:
   draw_taps: true
   params:
     rows: 3
-    cols: 3
-    stages:  3
-    seg: 2
+    cols: 11
+    stages:  11
+    seg: 6
     wn: 84
     wp: 110
     show_pins: true
+    mid_stage_pins: true
     dummy_ring: true
     group_parity: False
     buffered: true
     stages_to_buffer: [0]
     buff_size: 16 #NOTE: Don't touch for now to avoid metal collision errors
+
+    decap_params:
+      
 
     buff_params:
       show_pins: false

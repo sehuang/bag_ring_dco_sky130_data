@@ -5,7 +5,7 @@ root_dir: gen_outputs/ring_dco_stdcells/AA_dco_matrix
 model_supply_wrap_mode: TOP
 model_type: VERILOG
 layout_type: GDS
-name_prefix: 'intel22'
+name_prefix: 'sky130'
 name_suffix: ""
 exact_cell_names: [AA_dco_matrix]
 dut_class: xbase.layout.mos.top.GenericWrapper
@@ -20,10 +20,12 @@ params:
 #    draw_taps: False
 
 dsn_params:
-  rows: [2, 20]   # Hz
+  rows: [2, 20, 3]   # Hz, last entry is step size
   cols: [3, 17]     # Hz
-  stages: [3, 17]   # Hz
-  segs: [2,10]
+  stages: [3, 17, 2]   # Hz
+  segs: [2,10, 2]
+  wn: 84
+  wp: 110
   min_growth_margin: 2e8 # Maybe make this a ratio?
   target_rtol: 0.1
   pn: -50.0         # dBc/Hz
@@ -31,10 +33,11 @@ dsn_params:
   max_iter: 25
   tile_name: unit_tile
   extract: True
+  human: True
   tile_specs:
     abut_list: []
     arr_info:
-      lch: 80
+      lch: 30
       ridx_n: 0
       ridx_p: -1
       top_layer: 3
@@ -50,7 +53,7 @@ dsn_params:
         top_mirror: True
         row_specs:
           - mos_type: nch
-            width: 4
+            width: 84
             threshold: standard
             bot_wires:
               data: [ 'sup', 'sig<0:2>' ]
@@ -58,7 +61,7 @@ dsn_params:
             top_wires: [ 'sig<0:2>' ]
             flip: True
           - mos_type: pch
-            width: 4
+            width: 110
             threshold: standard
             bot_wires: [ 'sig<0:1>' ]
             top_wires:
@@ -75,6 +78,7 @@ dsn_params:
       t_d_div: 50.0e-12
       t_sim: 0 # This is determined by 5 / min_freq
       c_load: 20.0e-15
+      t_init: 1e-11
     pwr_domain:
       Stage: [ VSS, VDD_max ]
       rowSelect: [ VSS, VDD_max ]
@@ -100,9 +104,9 @@ dsn_params:
         columnSelect: [ VSS, VDD_max ]
         rowSelect: [ VSS, VDD_max ]
       sim_params: { c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
-                    t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 15e-09 }
+                    t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 50e-09, t_init: 1e-11 }
       sup_values:
-        VDD_max: { ff_125: 0.925, ss_m40: 0.765, tt_25: 0.85 }
+        VDD_max: { ff_125: 1.98, ss_m40: 1.62, tt_25: 1.8 }
         VSS: 0.0
     total_pts: 1
     tran_options: { errpreset: liberal }

@@ -93,6 +93,7 @@ dsn_params:
       t_d_div: 50.0e-12
       t_sim: 0 # This is determined by 5 / min_freq
       c_load: 20.0e-15
+      t_init: 1.0e-11
     pwr_domain:
       Stage: [ VSS, VDD_max ]
       rowSelect: [ VSS, VDD_max ]
@@ -118,7 +119,7 @@ dsn_params:
         columnSelect: [ VSS, VDD_max ]
         rowSelect: [ VSS, VDD_max ]
       sim_params: { c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
-                    t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 15e-09 }
+                    t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 15e-09, t_init: 1e-11 }
       sup_values:
         VDD_max: { ff_125: 0.925, ss_25: 0.9, ss_m40: 0.765, tt_25: 0.85 }
         VSS: 0.0

@@ -1,4 +1,4 @@
-gen_specs_file: data/bag_ring_dco_sky130_data/gen_matrix.yaml
+gen_specs_file: data/bag_ring_dco/gen_matrix.yaml
 meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
 meas_name: ring_dco_tran19
 meas_params:
@@ -9,7 +9,7 @@ meas_params:
     serialization, run_1_3_3_2_2]
   ser_path: results
   serialize: true
-  sim_envs: [tt_25, ff_125]
+  sim_envs: [tt_25]
   tbm_specs:
     pwr_domain:
       Stage: [VSS, VDD_max]
@@ -17,11 +17,11 @@ meas_params:
       Vinit: [VSS, VDD]
       columnSelect: [VSS, VDD_max]
       rowSelect: [VSS, VDD_max]
-    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
-      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 5e-09}
+    sim_params: {c_load: 10e-15, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 15e-09, t_init: 1e-9}
     sup_values:
-      VDD_max: {ff_125: 0.925, ss_m40: 0.765, tt_25: 0.85}
+      VDD_max: {tt_25: 1.8}
       VSS: 0.0
-  total_pts: 5
+  total_pts: 10
   tran_options: {errpreset: conservative}
 meas_rel_dir: meas
