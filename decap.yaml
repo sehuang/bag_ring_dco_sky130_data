@@ -18,7 +18,7 @@ lef_config:
 params:
   cls_name: bag3_digital.layout.stdcells.util.STDCellWrapper
   params:
-    cls_name: bag_ring_dco.layout.extra_cells.StdCellDecap
+    cls_name: bag_ring_dco.layout.decap.StdCellDecap
     draw_taps: True
 #    draw_taps: False
 

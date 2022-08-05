@@ -14,10 +14,10 @@ params:
   cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
   draw_taps: true
   params:
-    rows: 3
-    cols: 11
-    stages:  11
-    seg: 6
+    rows: 14
+    cols: 3
+    stages: 3 
+    seg: 2
     wn: 84
     wp: 110
     show_pins: true
@@ -26,10 +26,10 @@ params:
     group_parity: False
     buffered: true
     stages_to_buffer: [0]
-    buff_size: 16 #NOTE: Don't touch for now to avoid metal collision errors
+    buff_size: 16
 
     decap_params:
-      
+      max_seg: 64
 
     buff_params:
       show_pins: false

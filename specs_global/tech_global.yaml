@@ -4,7 +4,7 @@ lch_min: 30  # The minimum channel length
 w_minn: 84  # Minimum width for devices in the process
 w_minp: 84  # Minimum width for devices in the process
 w_maxn: 120  # max width for devices in the process
-w_maxp: 120  # max width for devices in the process
+w_maxp: 1400  # max width for devices in the process
 w_nomn: 120  # nom width for devices in the process
 w_nomp: 120  # nom width for devices in the process
 inv_beta: 1 # Ratio of PMOS segments to NMOS segments for balance rise/fall delay
@@ -25,16 +25,16 @@ cin_inv:
 
 dsn_envs:
   slow:
-    env: ['ss_0']
-    vdd: 0.9
+    env: ['ss_25']
+    vdd: 1.162
     mc_env: ['mc_0']
   center:
     env: ['tt_25']
-    vdd: 1.0
+    vdd: 1.8
     mc_env: ['mc_25']
   fast:
-    env: ['ff_70']
-    vdd: 1.1
+    env: ['ff_125']
+    vdd: 1.92
     mc_env: ['mc_70']
   skew_p:
     env: ['sf_25']
@@ -46,6 +46,11 @@ dsn_envs:
     mc_env: ['mc_25']
 
 signoff_envs:
+  dco:
+    envs: ['ss_25', 'ff_125']
+    vdd:
+      ss_25: 1.62
+      ff_125: 1.92
   vmax:
     vdd: 1.1
   all_corners:

@@ -21,7 +21,7 @@ params:
 
 dsn_params:
   rows: [2, 20, 3]   # Hz, last entry is step size
-  cols: [3, 17]     # Hz
+  cols: [1, 5, 1]     # Hz
   stages: [3, 17, 2]   # Hz
   segs: [2,10, 2]
   wn: 84
@@ -85,7 +85,7 @@ dsn_params:
       columnSelect: [ VSS, VDD_max ]
       VDD: [ VSS, VDD_max ]
     sup_values:
-      VDD_max: {'tt_25': 0.85, 'ss_m40': 0.765, 'ff_125': 0.925}
+      VDD_max: { ff_125: 1.98, ss_m40: 1.62, tt_25: 1.8 }
       VSS: 0.0
   mm_params:
     min_code_flag: false
