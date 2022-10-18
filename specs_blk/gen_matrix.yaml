@@ -1,7 +1,7 @@
 dut_class: xbase.layout.mos.top.GenericWrapper
 exact_cell_names: [AA_dco_matrix]
 impl_cell: AA_dco_matrix
-impl_lib: AAAFOO_TEST_DCOCELLS
+impl_lib: AAAFOO_TEST_DCOCELLOPT
 lay_class: bag.layout.util.IPMarginTemplate
 layout_type: GDS
 lef_config:
@@ -14,10 +14,10 @@ params:
   cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
   draw_taps: true
   params:
-    rows: 10
-    cols: 12
-    stages: 3 
-    seg: 2
+    rows: 18
+    cols: 5
+    stages: 5
+    seg: 10
     wn: 84
     wp: 110
     show_pins: true
@@ -27,9 +27,12 @@ params:
     buffered: true
     stages_to_buffer: [0]
     buff_size: 16
+    pin_layer: 3
+    debug: false
 
     decap_params:
       max_seg: 64
+      min_seg: 1
 
     buff_params:
       show_pins: false
