@@ -1,0 +1,225 @@
+impl_lib: AAAFOO_TOP_DCOCELLS
+impl_cell: AA_dco_top
+root_dir: gen_outputs/ring_dco_top/AA_dco_top
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+layout_type: GDS
+name_prefix: ''
+name_suffix: ""
+exact_cell_names: [AA_dco_top]
+dut_class: bag_ring_dco.layout.dco_top.DCOTop
+dsn_class: bag_ring_dco.design.ring_dco.RingDCODesigner
+
+lef_config:
+  detail_layers: [3,4,5]
+
+tr_widths: &tr_widths
+  sup: {1: 2, 2: 4, 3: 2, 4: 10, 5: 4}
+  sig: {2: 1, 3: 1, 4: 1, 5: 1}
+tr_spaces: &tr_spaces
+  !!python/tuple ['sup', '']: {2: 1, 3: 1, 4: 1, 5: 1}
+  !!python/tuple ['sig', '']: {2: 0, 3: 0, 4: 0, 5: 0}
+params:
+  tr_widths: *tr_widths
+  tr_spaces: *tr_spaces
+  dither: False
+  out_buffer: false
+  regulated: False
+  decap: False
+  lvl_shift: False
+  power_layer: 5
+  pin_layer: 1
+  power_name: VDD_DCO
+  power_gate: True
+  gate_params:
+    mos_type: 'p'
+    rows: 20
+    seg: 256
+
+    pinfo:
+      tile_specs:
+        abut_list:
+          - [[ntap_tile, 1], [unit_tile, 0]]
+          - [[unit_tile, 1], [ntap_tile, 0]]
+        arr_info:
+          lch: 30
+          ridx_n: 0
+          ridx_p: -1
+          top_layer: 4
+          tr_spaces: {}
+          tr_widths:
+            sig: {2: 1}
+            sup: {1: 2, 2: 2, 3: 2, 4: 2, 5: 2}
+        place_info:
+          ntap_tile:
+            priority: 2
+            bot_mirror: False
+            top_mirror: False
+            row_specs:
+              - mos_type: ntap
+                width: 84
+                threshold: standard
+                bot_wires: []
+                top_wires:
+                  data: ['sup']
+                  align: CENTER_COMPACT
+          unit_tile:
+            bot_mirror: true
+            top_mirror: false
+            priority: 1
+            row_specs:
+              - mos_type: pch
+                width: 110
+                threshold: standard
+                bot_wires:
+                  data: ['sig<0:1>']
+                  shared: ['sig<0>']
+                top_wires:
+                  data: ['sig','sup']
+                  shared: ['sup']
+
+  matrix_params:
+    rows: 81
+    cols: 15
+    stages: 5
+    seg: 2
+    wn: 84
+    wp: 110
+    show_pins: false
+    dummy_ring: true
+    group_parity: false
+    buffered: true
+    buff_size: 16
+    decap: True
+
+    buff_params:
+      show_pins: false
+      seg_list: [2,2]
+
+    decap_params:
+      max_seg: 64
+      min_seg: 1
+
+    pinfo:
+      tile_specs:
+        abut_list: []
+        arr_info:
+          lch: 30
+          ridx_n: 0
+          ridx_p: -1
+          top_layer: 3
+          tr_spaces: {}
+          tr_widths:
+            sig: {2: 1}
+            sup: {1: 2, 2: 2}
+        place_info:
+          unit_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: true
+      tiles:
+      - {name: unit_tile}
+  lvl_shifter_params:
+    sleep_pin: False
+  buff_params:
+    seg_list: [2,2,4,4]
+  dither_params:
+    seg: 2
+    active_low: True
+  regulator_params:
+    config_file: 'data/serdes_burst_mode_nn/nmos_sf_regulator_sean.yaml'
+  # pinfo:
+  #   tiles:
+  #     - name: buff_tile
+  #     - name: unit_tile
+  #     - name: ldo_tile
+  #   tile_specs:
+  #     abut_list: []
+  #     arr_info:
+  #       lch: 80
+  #       ridx_n: 0
+  #       ridx_p: -1
+  #       top_layer: 3
+  #       tr_spaces: {}
+  #       tr_widths:
+  #         sig: {2: 1}
+  #         sup: {2: 2}
+  #     place_info:
+  #       ldo_tile:
+  #         bot_mirror: false
+  #         priority: 2
+  #         row_specs:
+  #         - bot_wires:
+  #             data: [sup, 'sig<0:2>']
+  #             shared: [sup]
+  #           flip: true
+  #           mos_type: nch
+  #           threshold: standard
+  #           top_wires: ['sig<0:2>']
+  #           width: 4
+  #         - bot_wires: ['sig<0:1>']
+  #           mos_type: pch
+  #           threshold: standard
+  #           top_wires:
+  #             data: ['sig<0:2>', sup]
+  #             shared: [sup]
+  #           width: 4
+  #         top_mirror: false
+  #       matrix_tile:
+  #         bot_mirror: true
+  #         priority: 1
+  #         row_specs:
+  #         - bot_wires:
+  #             data: [sup, 'sig<0:2>']
+  #             shared: [sup]
+  #           flip: true
+  #           mos_type: nch
+  #           threshold: standard
+  #           top_wires: ['sig<0:2>']
+  #           width: 4
+  #         - bot_wires: ['sig<0:1>']
+  #           mos_type: pch
+  #           threshold: standard
+  #           top_wires:
+  #             data: ['sig<0:2>', sup]
+  #             shared: [sup]
+  #           width: 4
+  #         top_mirror: true
+  #       buff_tile:
+  #         row_specs:
+  #           - mos_type: nch
+  #             width: 4
+  #             threshold: ulvt
+  #             bot_wires:
+  #               data: ['sup', 'sig']
+  #               shared: ['sup']
+  #             top_wires: ['sig']
+  #             flip: True
+  #           - mos_type: pch
+  #             width: 4
+  #             threshold: ulvt
+  #             bot_wires: ['sig']
+  #             top_wires:
+  #               data: ['sig', 'sup']
+  #               shared: ['sup']
+
+  unit_tile: 0
+  ldo_tile: 1
+  tile_vdd: 2
+  tile_vss: 0

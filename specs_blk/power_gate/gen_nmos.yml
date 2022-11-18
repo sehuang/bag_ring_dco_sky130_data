@@ -1,0 +1,58 @@
+dut_class: xbase.layout.mos.top.GenericWrapper
+impl_cell: AA_nmos_power_gate
+impl_lib: AAAFOO_TEST_DCO_PWRGATE
+layout_type: GDS
+lef_config:
+  detail_layers: [3, 4, 5]
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+name_prefix: sky130
+name_suffix: ''
+params:
+  cls_name: dco_power_gate.layout.power_gate.PowerNMOS
+  draw_taps: true
+  params:
+    rows: 3
+    seg: 64
+
+    pinfo:
+      tile_specs:
+        abut_list:
+          - [[ptap_tile, 1], [unit_tile, 0]]
+          - [[unit_tile, 1], [ptap_tile, 0]]
+        arr_info:
+          lch: 30
+          ridx_n: 0
+          ridx_p: -1
+          top_layer: 4
+          tr_spaces: {}
+          tr_widths:
+            sig: {2: 1}
+            sup: {1: 2, 2: 2, 3: 2, 4: 2, 5: 2}
+        place_info:
+          ptap_tile:
+            priority: 2
+            bot_mirror: False
+            top_mirror: False
+            row_specs:
+              - mos_type: ptap
+                width: 84
+                threshold: standard
+                bot_wires: []
+                top_wires:
+                  data: ['sup']
+                  align: CENTER_COMPACT
+          unit_tile:
+            bot_mirror: true
+            top_mirror: false
+            priority: 1
+            row_specs:
+              - mos_type: nch
+                width: 110
+                threshold: standard
+                bot_wires:
+                  data: ['sig<0:1>']
+                  shared: ['sig<0>']
+                top_wires:
+                  data: ['sig','sup']
+                  shared: ['sup']
