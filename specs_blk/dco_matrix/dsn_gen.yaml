@@ -14,10 +14,10 @@ params:
   cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
   draw_taps: true
   params:
-    rows: 18
-    cols: 5
-    stages: 5
-    seg: 10
+    rows: 9
+    cols: 3
+    stages: 3
+    seg: 6
     wn: 84
     wp: 110
     show_pins: true

@@ -9,12 +9,15 @@ dsn_params:
   skip_monotone: true
   skip_max_f: true
   skip_min_f: true
+  signoff: true
 
   opt_specs:
     rtol: 0.05
     spec_constraints:
-      f_min: [1e5, 1e8]
-      f_max: [5e8, null]
+      # f_min: [1e5, 1e8]
+      f_min: [null, 5e8]
+      f_max: [1e9, null]
+      # f_max: [5e8, null]
       # i_max: [null, 1.0]
     var_constraints:
       rows: [2, null]

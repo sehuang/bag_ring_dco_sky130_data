@@ -1,6 +1,6 @@
-impl_lib: AAAFOO_TOP_DCOCELLS
+impl_lib: AAAFOO_TOP_DCOCELLS_SLOW
 impl_cell: AA_dco_top
-root_dir: gen_outputs/ring_dco_top/AA_dco_top
+root_dir: gen_outputs/ring_dco_top/AA_dco_top_slow
 model_supply_wrap_mode: TOP
 model_type: VERILOG
 layout_type: GDS
@@ -32,6 +32,9 @@ params:
   power_name: VDD_DCO
   power_gate: True
   gate_params:
+    w_p: 110
+    lch: 30
+    intent: standard
     mos_type: 'p'
     rows: 20
     seg: 256
@@ -79,7 +82,7 @@ params:
                   shared: ['sup']
 
   matrix_params:
-    rows: 81
+    rows: 8
     cols: 15
     stages: 5
     seg: 2
