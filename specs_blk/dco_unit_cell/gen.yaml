@@ -5,7 +5,7 @@ root_dir: gen_outputs/ring_dco_stdcells/AA_dco_unit_cell
 model_supply_wrap_mode: TOP
 model_type: VERILOG
 layout_type: GDS
-name_prefix: 'intel22'
+name_prefix: 'standalone'
 name_suffix: ""
 exact_cell_names: [AA_dco_unit_cell]
 
@@ -17,42 +17,18 @@ params:
   params:
     cls_name: bag_ring_dco.layout.dco_unit_cell.DCOUnitCell
     draw_taps: True
-    draw_out: False
-#    draw_taps: False
 
     params:
-      seg: 2
       wp: 110
       wn: 84
-      draw_out: False
-      oai_params:
-        seg: 2
-        delay_seg_list: [ 1, 2 ]
-        wp: 110
-        wn: 84
-        out_vm: True
-        diff_out: True
-      aoi_params:
-        seg: 2
-        delay_seg_list: [ 1, 2 ]
-        wp: 110
-        wn: 84
-        out_vm: True
-        diff_out: True
-      tinv_params:
-        # seg: 8
-        delay_seg_list: [ 1, 2 ]
-        wp: 110
-        wn: 84
-        out_vm: True
-#          sig_locs:
-#            en: 5
-#            enb: 8
+      draw_out: True
+      oai_seg: 2
+      tinv_seg: 4
+      vertical_sup: True
 
       pinfo:
         tiles:
-          - name: oai_tile
-          - name: tinv_tile
+          - name: core_tile
         tile_specs:
           arr_info:
             lch: 30
@@ -63,29 +39,20 @@ params:
             tr_spaces: {}
             ridx_n: 0
             ridx_p: -1
-
           place_info:
-            oai_tile:
+            ptap_tile:
               priority: 1
               bot_mirror: False
               top_mirror: False
               row_specs:
-                - mos_type: nch
-                  width: 84
-                  threshold: standard
-                  bot_wires:
-                    data: [ 'sup', 'sig<0:2>' ]
-                    shared: [ 'sup' ]
-                  top_wires: [ 'sig<0:2>' ]
-                  flip: True
-                - mos_type: pch
-                  width: 110
-                  threshold: standard
-                  bot_wires: [ 'sig<0:2>' ]
+                - mos_type: ptap
+                  width: 4
+                  threshold: ulvt
+                  bot_wires: []
                   top_wires:
-                    data: [ 'sig<0:2>', 'sup' ]
-                    shared: [ 'sup' ]
-            tinv_tile:
+                    data: ['sup']
+                    align: CENTER_COMPACT
+            core_tile:
               priority: 2
               bot_mirror: False
               top_mirror: False
@@ -105,8 +72,7 @@ params:
                   top_wires:
                     data: [ 'sig<0:2>', 'sup' ]
                     shared: [ 'sup' ]
-          abut_list:
-            - [[oai_tile,1],[tinv_tile,0]]
+          abut_list: []
 
       tile0: 0
       tile1: 1

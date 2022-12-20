@@ -30,6 +30,7 @@ params:
         out_vm: True
         mid_vm: True
         diff_out: True
+        vertical_sup: True
 
         pinfo:
           lch: 30
