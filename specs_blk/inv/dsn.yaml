@@ -13,8 +13,8 @@ dsn_params:
         t_rst: 0.0
         t_rst_rf: 0.0
         t_per: 1.0e-9
-        t_rf: 10.0e-12
-        c_load: 20.0e-15
+        t_rf: 20.0e-12
+        c_load: 10.0e-15
       sim_options: {}
       tran_options:
         errpreset: conservative
@@ -22,7 +22,7 @@ dsn_params:
         in: [VSS, VDD]
         out: [VSS, VDD]
       sup_values:
-        VDD: {tt_25: 1.0, ss_25: 0.9, ff_25: 1.1}
+        VDD: {tt_25: 1.8, ss_25: 1.6, ff_25: 2.0}
         VSS: 0.0
       swp_info:
-      - ['c_load', {type: LINEAR, start: 1e-15, stop: 5e-15, num: 3}]
+      - ['c_load', {type: LINEAR, start: 5e-15, stop: 20e-15, num: 3}]
