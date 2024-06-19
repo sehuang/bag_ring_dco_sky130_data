@@ -64,7 +64,6 @@ params:
           flip: true
         - name: ptap_tile
         - name: mem_tile
-        - name: ntap_tile
       tile_specs:
         arr_info:
           lch: 30
@@ -101,7 +100,7 @@ params:
                   data: ['sup']
                   align: CENTER_COMPACT
           mem_tile:
-            priority: 1
+            priority: 0
             bot_mirror: False
             top_mirror: False
             row_specs:
@@ -141,7 +140,10 @@ params:
                   data: ['sig<0:1>', 'sup']
                   shared: ['sup']
         abut_list:
-          - [['mem_tile', 1], ['dl_tile', 0]]
+          - [['mem_tile', 0], ['ptap_tile', 1]]
+          - [['mem_tile', 1], ['ntap_tile', 0]]
+          - [['dl_tile', 1], ['ntap_tile', 1]]
+          - [['dl_tile', 0], ['ptap_tile', 0]]
           - [['dl_tile', 1], ['mem_tile', 0]]
 
 root_dir: gen_outputs/bpfd
