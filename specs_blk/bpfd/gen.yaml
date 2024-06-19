@@ -22,11 +22,9 @@ params:
       seg_ck: 2
       w_p: 110
       w_n: 84
-      vertical_sup: True
 
     nand_params:
       seg: 2
-      vertical_sup: true
 
     sr_params:
       seg_dict:
@@ -44,25 +42,19 @@ params:
       has_rstb: false
       has_inbuf: true
       has_outbuf: true
-      vertical_sup: true
 
     div_clk_dl_params:
       seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]
-      vertical_sup: true
 
     sr_rst_dl_params:
       seg_list: [2,2,2]
       dual_output: false
-      vertical_sup: true
 
     pinfo:
       tiles:
-        - name: ptap_tile
         - name: mem_tile
-        - name: ntap_tile
         - name: dl_tile
           flip: true
-        - name: ptap_tile
         - name: mem_tile
       tile_specs:
         arr_info:
@@ -100,7 +92,7 @@ params:
                   data: ['sup']
                   align: CENTER_COMPACT
           mem_tile:
-            priority: 0
+            priority: 1
             bot_mirror: False
             top_mirror: False
             row_specs:
@@ -140,10 +132,7 @@ params:
                   data: ['sig<0:1>', 'sup']
                   shared: ['sup']
         abut_list:
-          - [['mem_tile', 0], ['ptap_tile', 1]]
-          - [['mem_tile', 1], ['ntap_tile', 0]]
-          - [['dl_tile', 1], ['ntap_tile', 1]]
-          - [['dl_tile', 0], ['ptap_tile', 0]]
-          - [['dl_tile', 1], ['mem_tile', 0]]
+          - [['mem_tile', 1], ['dl_tile', 1]]
+          - [['dl_tile', 0], ['mem_tile', 0]]
 
 root_dir: gen_outputs/bpfd
