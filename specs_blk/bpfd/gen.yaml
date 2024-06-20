@@ -10,6 +10,7 @@ model_supply_wrap_mode: TOP
 model_type: VERILOG
 name_prefix: sky130
 name_suffix: ''
+root_dir: gen_outputs/bpfd
 params:
   cls_name: bag_ring_dco.layout.bpfd.bpfd.BPFD
   draw_taps: false
@@ -47,12 +48,12 @@ params:
       vertical_sup: true
 
     div_clk_dl_params:
-      seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]
+      seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]
       vertical_sup: true
 
     sr_rst_dl_params:
-      seg_list: [2,2,2]
-      dual_output: false
+      seg_list: [2,2,2,2,2,2]
+      dual_output: true
       vertical_sup: true
 
     pinfo:
@@ -64,6 +65,7 @@ params:
           flip: true
         - name: ptap_tile
         - name: mem_tile
+        - name: ntap_tile
       tile_specs:
         arr_info:
           lch: 30
@@ -81,7 +83,7 @@ params:
             top_mirror: False
             row_specs:
               - mos_type: ptap
-                width: 4
+                width: 110
                 threshold: standard
                 bot_wires: []
                 top_wires:
@@ -108,8 +110,7 @@ params:
                 width: 84
                 threshold: standard
                 bot_wires:
-                  data: ['sup','sig<0:1>']
-                  shared: ['sup']
+                  data: ['sig<0:2>']
                 top_wires: ['sig<0>', 'sig_hs<0:1>', 'sig<1>']
                 flip: true
               - mos_type: pch
@@ -117,8 +118,7 @@ params:
                 threshold: standard
                 bot_wires: ['sig<0:2>']
                 top_wires:
-                  data: ['sig<0:1>', 'sup']
-                  shared: ['sup']
+                  data: ['sig<0:3>']
           dl_tile:
             priority: 2
             bot_mirror: True
@@ -128,22 +128,18 @@ params:
                 width: 84
                 threshold: standard
                 bot_wires:
-                  data: ['sup', 'sig<0:1>']
-                  shared: ['sup']
+                  data: ['sig<0:2>']
                 top_wires: ['sig']
                 flip: True
               - mos_type: pch
                 width: 110
                 threshold: standard
-                bot_wires: ['sig']
+                bot_wires: ['sig<0:1>']
                 top_wires:
-                  data: ['sig<0:1>', 'sup']
-                  shared: ['sup']
+                  data: ['sig<0:2>']
         abut_list:
           - [['mem_tile', 0], ['ptap_tile', 1]]
           - [['mem_tile', 1], ['ntap_tile', 0]]
           - [['dl_tile', 1], ['ntap_tile', 1]]
           - [['dl_tile', 0], ['ptap_tile', 0]]
           - [['dl_tile', 1], ['mem_tile', 0]]
-
-root_dir: gen_outputs/bpfd
