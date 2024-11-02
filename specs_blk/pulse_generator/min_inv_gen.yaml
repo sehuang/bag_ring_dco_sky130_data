@@ -1,0 +1,37 @@
+dut_class: bag3_digital.layout.stdcells.util.STDCellWrapper
+impl_lib: AAA_PULSE_GEN
+impl_cell: AA_min_inv
+root_dir: gen_outputs/pulse_gen
+
+
+
+params:
+  cls_name: bag3_digital.layout.stdcells.gates.InvCore
+  draw_taps: True
+  params:
+    seg: 2
+
+    pinfo:
+      lch: 30
+      top_layer: 3
+      tr_widths: &TR_WIDTHS
+        sup: {1: 2, 2: 2, 3: 2, 4: 2}
+        sig: {1: 1, 2: 1, 3: 1, 4: 1}
+      tr_spaces: &TR_SPACES
+        !!python/tuple ['sup', '']: {2: 1, 3: 1, 4: 1}
+        !!python/tuple ['sig', '']: {2: 0, 3: 0, 4: 0}
+        !!python/tuple ['sig', 'sup']: {4: 2}
+      row_specs:
+      - mos_type: nch
+        width: 84
+        bot_wires:
+          data: ['sig', 'sup']
+        top_wires: ['sig<0:1>']
+        flip: true
+        threshold: standard
+      - mos_type: pch
+        width: 110
+        bot_wires: ['sig<0:1>']
+        threshold: standard
+        top_wires:
+          data: ['sig', 'sup']

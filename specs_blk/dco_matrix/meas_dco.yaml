@@ -1,7 +1,8 @@
 # gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/high_res_gen.yaml
-gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
+# gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen.yaml
 meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
-meas_name: test_setup2
+meas_name: test_design
 # meas_name: new_meas_test
 meas_params:
   debug: False
@@ -11,16 +12,19 @@ meas_params:
   # ser_file: /tools/B/sehuang/bag3_ams_intel22ffl/serialization/run_30_55_5_2_2
   # ser_path: results
   serialize: True
-  make_model: False
+  make_model: True
+  behav_model_path: "/tools/C/sehuang/sky130/current/views/behavioral"
+  table_model_path: "/tools/C/sehuang/sky130/current/views/h5"
   estimate: True
-  sim_envs: [ss_m40, tt_25, ff_125]
-  meas: ['freq', 'pnoise']
+  sim_envs: [tt_25]
+  meas: ['freq']
   ramp_vdd: true
   pn_meas_pts: [719]
   # fundamental: 6.5e9 #568e6
   f_targ: 3e8
-  total_pts: 6
+  total_pts: 20
   pnoise: True
+  model_type: 'pchip'
   signoff_options:
     coverage: 0.5
     total_points: 50
@@ -29,7 +33,7 @@ meas_params:
     start: 1e3
     stop: 1e10
     num: 70
-  export_lay: False
+  export_lay: True
   tbm_specs:
     pwr_domain:
       Stage: [VSS, VDD_max]
@@ -48,13 +52,14 @@ meas_params:
   #   +diagnose: ''
   #   ic: all
   pss_options:
+    # save: selected
     harms: 25
     errpreset: conservative
-    autotstab: no
-    tstab: 0.0
-    # autosteady: 2
+    autotstab: yes
+    # tstab: 0.0
+    autosteady: 2
     saveinit: yes
-    ic: all
+    ic: node
     skipdc: yes
     write: "pss_ns"
     writefinal: "pss_final"

@@ -1,0 +1,17 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/pulse_generator/gen.yaml
+meas_class: bag_ring_dco.measurement.pulse_gen_meas.PulseGenMeas
+meas_name: pgen_meas_test
+meas_params:
+  sim_envs: [ff_125, ss_m40]
+
+  tbm_specs:
+    pwr_domain:
+      in: [VSS, VDD]
+      VDD: [VSS, VDD]
+      out: [VSS, VDD]
+    sim_params: {c_load: 2e-14, t_per: 10e-9, t_rf: 1e-12, t_rst: 0, t_rst_rf: 0}
+    sup_values:
+      VDD: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
+      VSS: 0.0
+  tran_options:
+      errpreset: conservative

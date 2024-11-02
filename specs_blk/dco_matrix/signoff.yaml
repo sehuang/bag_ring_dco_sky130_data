@@ -1,0 +1,89 @@
+dsn_class: bag_ring_dco.design.ring_dco.RingDCOSignoff
+root_dir: gen_outputs/lvlshifted_dco_matrix/dco_matrix
+impl_lib: AAAFOO_TEST_DCOCELLOPT
+
+dsn_params:
+  gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
+  dsn_basename: dsn_dco
+  show_plots: false
+  skip_monotone: true
+  skip_max_f: true
+  skip_min_f: true
+  signoff: true
+
+  signoff_params:
+
+
+  env_list: [tt_25]
+
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: true
+    plot_res: false
+    # ser_file: /tools/B/sehuang/bag3_ams_intel22ffl/serialization/run_30_55_5_2_2
+    # ser_path: results
+    serialize: false
+    sim_envs: [ff_125, ss_m40]
+    meas: 'pnoise'
+    ramp_vdd: true
+    pn_meas_pts: [19]
+    fundamental: 6.5e9 #568e6
+    total_pts: 2
+    pnoise: false
+    signoff_options:
+      coverage: 0.5
+      total_points: 50
+    sweep_options:
+      type: LOG
+      start: 1e3
+      stop: 1e10
+      num: 10
+    export_lay: False
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+      sup_values:
+        VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.5}
+        VSS: 0.0
+    sim_options:
+      cmi_opts: '[1 0]'
+    pss_options:
+      # harmonicbalance: "no"
+      tstab: 5e-9
+      harms: 5
+      # oscic: lin
+      saveinit: 'yes'
+      # skipdc: 'yes'
+      method: gear2
+      tstabmethod: gear2
+      oscic: fastic
+      errpreset: conservative
+      dc_pivot_check: 'yes'
+    pnoise_options:
+      start: 1e3
+      stop: 1e10
+      save: lvl
+      nestlvl: 1
+      # sweeptype: relative
+      relharmnum: 5
+      maxsideband: 15
+      # noiseout: [am, pm, usb, lsb]
+      # saveallsidebands: yes
+      # lorentzian: yes
+      # ppv: yes
+    # pnoise_probe: 'Stage_0'
+    tran_options:
+        errpreset: conservative
+        linearic: no
+        skipdc: sigrampup
+        rampupratio: 0.001
+        start: -5e-12

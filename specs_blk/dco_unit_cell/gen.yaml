@@ -16,7 +16,7 @@ params:
   cls_name: bag3_digital.layout.stdcells.util.STDCellWrapper
   params:
     cls_name: bag_ring_dco.layout.dco_unit_cell.DCOUnitCell
-    draw_taps: True
+    draw_taps: False
 
     params:
       wp: 110

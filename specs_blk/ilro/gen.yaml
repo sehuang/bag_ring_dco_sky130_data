@@ -1,0 +1,90 @@
+dut_class: bag3_digital.layout.stdcells.util.STDCellWrapper
+impl_lib: AAA_ILRO_N
+impl_cell: AA_ilro_n_9
+root_dir: gen_outputs/ilro_n_8
+
+tr_widths: &TR_WIDTHS
+  sup: {1: 2, 2: 2, 3: 2, 4: 2}
+  sig: {1: 1, 2: 1, 3: 1, 4: 1}
+tr_spaces: &TR_SPACES
+  !!python/tuple ['sup', '']: {1: 1, 2: 1, 3: 1, 4: 1}
+  !!python/tuple ['sig', '']: {2: 0, 3: 0, 4: 0}
+  !!python/tuple ['sig', 'sup']: {4: 2}
+
+params:
+  cls_name: bag_ring_dco.layout.ilro.ilro_n.ILRO_N
+  draw_taps: False
+
+  params:
+    seg_drv: 8
+    seg_kp: 4
+    seg_inj: 128
+    nstages: 8
+    abut: True
+    flip_last: True
+    stage_center_sym: True
+    z_cross: True
+    vertical_sup: True
+
+    pinfo:
+      tiles:
+        - name: ptap_tile
+        - name: drv_tile
+        - name: ntap_tile
+        - name: drv_tile
+          flip: True
+        - name: ptap_tile
+      tile_specs:
+        arr_info:
+          lch: 30
+          top_layer: 4
+          tr_widths: *TR_WIDTHS
+          tr_spaces: *TR_SPACES
+        place_info:
+            ptap_tile:
+              priority: 1
+              bot_mirror: False
+              top_mirror: False
+              row_specs:
+                - mos_type: ptap
+                  width: 110
+                  threshold: standard
+                  bot_wires: []
+                  top_wires:
+                    data: ['sup']
+                    align: CENTER_COMPACT
+            drv_tile:
+              priority: 0
+              bot_mirror: True
+              top_mirror: True
+              row_specs:
+                - mos_type: nch
+                  width: 84
+                  threshold: standard
+                  bot_wires:
+                    data: ['sig<0:1>']
+                  top_wires: ['sig<0:1>']
+                  flip: True
+                - mos_type: pch
+                  width: 110
+                  threshold: standard
+                  bot_wires: ['sig<0:1>']
+                  top_wires:
+                    data: ['sig<0:1>']
+            ntap_tile:
+              priority: 1
+              bot_mirror: False
+              top_mirror: False
+              row_specs:
+                - mos_type: ntap
+                  width: 84
+                  threshold: standard
+                  bot_wires: []
+                  top_wires:
+                    data: ['sup']
+                    align: CENTER_COMPACT
+        abut_list:
+          - [['ptap_tile', 1], ['drv_tile', 0]]
+          - [['drv_tile', 1], ['ntap_tile', 0]]
+      tr_widths: *TR_WIDTHS
+      tr_spaces: *TR_SPACES

@@ -1,0 +1,83 @@
+dsn_class: bag_ring_dco.design.pulse_generator.PulseGenDesigner
+root_dir: gen_outputs/pulse_gen
+impl_lib: AAAFOO_TEST_PGEN_DESIGNER
+
+dsn_params:
+  pgen_gen_specs: data/bag_ring_dco/specs_blk/pulse_generator/gen.yaml
+  min_inv_gen_specs: data/bag_ring_dco/specs_blk/pulse_generator/min_inv_gen.yaml
+  nand_gen_specs: data/bag_ring_dco/specs_blk/pulse_generator/nand_gen.yaml
+  dsn_basename: dsn_pgen
+  pulse_width: 10e-10
+  target_rtol: 0.005
+
+  # Optional parameters
+  # target_atol: target absolute tolerance, default is the largest minimum inverter delay
+
+  sim_envs: [ff_125, tt_25, ss_m40]
+
+  opt_specs:
+    rtol: 0.05
+    spec_constraints:
+      # f_min: [1e5, 1e8]
+      f_min: [null, 5e8]
+      f_max: [1e9, null]
+      # f_max: [5e8, null]
+      # i_max: [null, 1.0]
+    var_constraints:
+      rows: [2, null]
+      seg: [2, null]
+      stages: [3, null]
+      col_m: [1, null]
+    opt: [rms_jitter, False]
+
+  dsn_fixed_params:
+    c_load: 1e-15
+
+  dsn_swp_params:
+    rows: {start: 2, stop: 20, num: 2}
+    col_m: {start: 1, stop: 5, num: 2}
+    stages: {start: 3, stop: 7, num: 3}
+    seg: {start: 2, stop: 10, num: 5}
+
+
+  meas_params:
+    sim_envs: [ff_125, ss_m40]
+
+    min_inv_char:
+      tbm_specs:
+        pwr_domain:
+          in: [VSS, VDD]
+          VDD: [VSS, VDD]
+          out: [VSS, VDD]
+        sim_params: {c_load: 1e-15, t_per: 10e-9, t_rf: 1e-12, t_rst: 0, t_rst_rf: 0}
+        sup_values:
+          VDD: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
+          VSS: 0.0
+      tran_options:
+          errpreset: conservative
+
+    nand_char:
+      tbm_specs:
+        pwr_domain:
+          in<0>: [VSS, VDD]
+          in<1>: [VSS, VDD]
+          VDD: [VSS, VDD]
+          out: [VSS, VDD]
+        sim_params: {c_load: 1e-15, t_per: 10e-9, t_rf: 1e-12, t_rst: 0, t_rst_rf: 0}
+        sup_values:
+          VDD: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
+          VSS: 0.0
+      tran_options:
+          errpreset: conservative
+
+    tbm_specs:
+      pwr_domain:
+        in: [VSS, VDD]
+        VDD: [VSS, VDD]
+        out: [VSS, VDD]
+      sim_params: {c_load: 2e-14, t_per: 10e-9, t_rf: 1e-12, t_rst: 0, t_rst_rf: 0}
+      sup_values:
+        VDD: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
+        VSS: 0.0
+    tran_options:
+        errpreset: conservative

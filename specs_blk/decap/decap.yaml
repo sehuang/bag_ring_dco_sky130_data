@@ -27,6 +27,7 @@ params:
         wn: 84
         seg: 2 # Must be > 2
         max_seg: 64
+        vertical_sup: True
 
         pinfo:
           lch: 30
@@ -51,5 +52,3 @@ params:
             sup: {2: 1}
             sig: {2: 1}
           tr_spaces: {}
-
-

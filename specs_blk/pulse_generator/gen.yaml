@@ -1,0 +1,86 @@
+dut_class: xbase.layout.mos.top.GenericWrapper
+impl_lib: AAA_PULSE_GEN
+impl_cell: AA_pulse_generator
+root_dir: gen_outputs/pulse_gen
+
+tr_widths: &TR_WIDTHS
+  sup: {1: 2, 2: 2, 3: 2, 4: 2}
+  sig: {1: 1, 2: 1, 3: 1, 4: 1}
+tr_spaces: &TR_SPACES
+  !!python/tuple ['sup', '']: {2: 1, 3: 1, 4: 1}
+  !!python/tuple ['sig', '']: {2: 0, 3: 0, 4: 0}
+  !!python/tuple ['sig', 'sup']: {4: 2}
+
+params:
+  cls_name: bag_ring_dco.layout.ilro.pulse_generator.PulseGeneratorCore
+  draw_taps: False
+  params:
+    chain_len: 7
+    out_logic_level: True
+
+    inv_params:
+      seg: 2
+
+    nand_params:
+      seg: 8
+
+    pinfo:
+      tiles:
+        - name: ptap_tile
+        - name: cell_tile
+        - name: ntap_tile
+
+      tile_specs:
+        arr_info:
+          lch: 30
+          top_layer: 3
+          tr_widths: *TR_WIDTHS
+          tr_spaces: *TR_SPACES
+        place_info:
+          cell_tile:
+            bot_mirror: true
+            top_mirror: true
+            priority: 1
+            row_specs:
+            - mos_type: nch
+              width: 84
+              bot_wires:
+                data: ['sig']
+              top_wires: ['sig<0:1>']
+              flip: true
+              threshold: standard
+            - mos_type: pch
+              width: 110
+              bot_wires: ['sig<0:1>']
+              threshold: standard
+              top_wires:
+                data: ['sig']
+          ptap_tile:
+            priority: 1
+            bot_mirror: False
+            top_mirror: False
+            row_specs:
+              - mos_type: ptap
+                width: 110
+                threshold: standard
+                bot_wires: []
+                top_wires:
+                  data: ['sup']
+                  align: CENTER_COMPACT
+          ntap_tile:
+            priority: 1
+            bot_mirror: False
+            top_mirror: False
+            row_specs:
+              - mos_type: ntap
+                width: 84
+                threshold: standard
+                bot_wires: []
+                top_wires:
+                  data: ['sup']
+                  align: CENTER_COMPACT
+        abut_list:
+          - [['ptap_tile', 1], ['cell_tile', 0]]
+          - [['cell_tile', 1], ['ntap_tile', 0]]
+      tr_widths: *TR_WIDTHS
+      tr_spaces: *TR_SPACES
