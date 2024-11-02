@@ -1,0 +1,22 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/bpfd/gen.yaml
+meas_class: bag_ring_dco.measurement.bpfd_meas.BPFDMeas
+meas_name: bpfd_meas_test
+meas_params:
+  sim_envs: [ff_125, ss_m40]
+  const_file_base_path: "gen_outputs/bpfd/bpfd_const.vh"
+
+  tbm_specs:
+    pwr_domain:
+      io_bb_dn: [VSS, VDD]
+      io_bb_up: [VSS, VDD]
+      io_ref_clk: [VSS, VDD]
+      io_div_clk: [VSS, VDD]
+      div_clk_dly: [VSS, VDD]
+      VDD: [VSS, VDD]
+      out: [VSS, VDD]
+    sim_params: {c_load: 2e-14, ref_per: 1e-8, div_per: 1.1e-8, trf: 1e-12, t_del_div: 0, t_rst: 0, t_rst_rf: 0}
+    sup_values:
+      VDD: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
+      VSS: 0.0
+  tran_options:
+      errpreset: conservative

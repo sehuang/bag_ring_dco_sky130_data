@@ -1,7 +1,7 @@
 dut_class: xbase.layout.mos.top.GenericWrapper
-exact_cell_names: [AA_bpfd]
-impl_cell: AA_bpfd
-impl_lib: AAA_BPFD
+exact_cell_names: [BPFDMacro]
+impl_cell: BPFDMacro
+impl_lib: AAA_COSIMBPFD
 lay_class: bag.layout.util.IPMarginTemplate
 layout_type: GDS
 lef_config:
@@ -16,30 +16,40 @@ params:
   draw_taps: false
   params:
     debug: false
-    # FIXME: I'm pretty sure these pinfos are common and can be broadcasted
+    div_clk_dl_src: pin
+    export_pins: false
+
     flop_params:
       resetable: True
-      seg: 2
-      seg_ck: 2
-      w_p: 110
+      seg: 4
+      seg_ck: 6
+      w_p: 128
       w_n: 84
       vertical_sup: True
 
     nand_params:
+      seg: 6
+      wn: 110
+      wp: 128
+      vertical_sup: true
+
+    nor_params:
       seg: 2
+      wn: 84
+      wp: 110
       vertical_sup: true
 
     sr_params:
       seg_dict:
-        fb: 2
-        ps: 2
-        nr: 2
-        rst: 2
+        fb: 8
+        ps: 8
+        nr: 8
+        rst: 8
         obuf: 2
         ibuf: 2
       w_dict:
-        pfb: 110
-        ps: 110
+        pfb: 252
+        ps: 252
         nfb: 84
         nr: 84
       has_rstb: false
@@ -48,12 +58,12 @@ params:
       vertical_sup: true
 
     div_clk_dl_params:
-      seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]
+      seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,8,16]
       vertical_sup: true
 
     sr_rst_dl_params:
-      seg_list: [2,2,2,2,2,2]
-      dual_output: true
+      seg_list: [2,2,2,2,2]
+      dual_output: false
       vertical_sup: true
 
     pinfo:
@@ -61,7 +71,7 @@ params:
         - name: ptap_tile
         - name: mem_tile
         - name: ntap_tile
-        - name: dl_tile
+        - name: mem_tile
           flip: true
         - name: ptap_tile
         - name: mem_tile
@@ -107,14 +117,14 @@ params:
             top_mirror: False
             row_specs:
               - mos_type: nch
-                width: 84
+                width: 128
                 threshold: standard
                 bot_wires:
-                  data: ['sig<0:2>']
+                  data: ['sig<0:3>']
                 top_wires: ['sig<0>', 'sig_hs<0:1>', 'sig<1>']
                 flip: true
               - mos_type: pch
-                width: 110
+                width: 252
                 threshold: standard
                 bot_wires: ['sig<0:2>']
                 top_wires:
