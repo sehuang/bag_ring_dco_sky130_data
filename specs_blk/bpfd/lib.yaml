@@ -1,0 +1,78 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/bpfd/gen.yaml
+
+props:
+  cell_description: "Binary PD"
+pwr_pins:
+  VDD: VDD
+gnd_pins:
+  VSS: VSS
+stdcell_pwr_pins: [VDD, VSS]
+
+input_pins_defaults:
+  pwr_pin: VDD
+  gnd_pin: VSS
+  dw_rise: driver_waveform
+  dw_fall: driver_waveform
+
+input_pins:
+  - name: 'io_ref_clk'
+    cap_guess: 18.0e-15
+    logic: SEQ
+  - name: 'io_div_clk'
+    cap_guess: 18.0e-15
+    logic: SEQ
+
+inout_pins_defaults: {}
+inout_pins: {}
+
+cond_defaults:
+  'vdac_set<4:0>': 0
+  'row_sel_b<8:0>': 0
+  'col_sel_b<8:0>': 0
+
+output_pins_defaults:
+  pwr_pin: VDD
+  gnd_pin: VSS
+  max_fanout: 20
+  func: ""
+
+output_pins:
+  - name: io_bb_up
+    func: ""
+    cap_info:
+      max_cap: 50.0e-15
+  - name: io_bb_dn
+    func: ""
+    cap_info:
+      max_cap: 50.0e-15
+  - name: div_clk_dly
+    func: ""
+    cap_info:
+      max_cap: 50.0e-15
+
+shared_seq_params: &shared_seq_params
+  constraint_min_map: &IN_CONST_MIN
+    # (input_mode_name, meas_setup) See bag3_testbenches -> FlopMeasMode
+    !!python/tuple [IN, True]: 20e-12  # setup
+    !!python/tuple [IN, False]: 10e-12  # hold
+  tbm_cls: bag3_testbenches.measurement.digital.flop.array.FlopArrayTimingTB
+  fake: True
+  c_load: 2.0e-15
+
+seq_timing:
+  io_bb_up:
+    <<: *shared_seq_params
+    flop_params:
+      out_pin: 'io_bb_up'
+      clk_pin: 'io_ref_clk'
+      in_pin: 'io_div_clk'
+  io_bb_dn:
+    <<: *shared_seq_params
+    flop_params:
+      out_pin: 'io_bb_dn'
+      clk_pin: 'io_div_clk'
+      in_pin: 'io_ref_clk'
+
+min_fanout: 0.5
+input_cap_min: 1.0e-15
+input_cap_range_scale: 0.2

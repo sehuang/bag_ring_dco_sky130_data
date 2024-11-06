@@ -1,4 +1,4 @@
-gen_specs_file: data/bag_ring_dco/specs_blk/dco_top/gen_regulated.yaml
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_top/gen_1124_tapeout.yaml
 
 props:
   cell_description: "Regulated BAG DCO"
@@ -19,16 +19,18 @@ input_pins:
     defaults:
       cap_guess: 50.0e-15
       logic: SEQ
-  - name: 'row_sel_b<8:0>'
+  - name: 'row_sel_b<18:0>'
   - name: 'col_sel_b<8:0>'
+  - name: 'dither'
 
 inout_pins_defaults: {}
 inout_pins: {}
 
 cond_defaults:
   'vdac_set<4:0>': 0
-  'row_sel_b<8:0>': 0
+  'row_sel_b<18:0>': 0
   'col_sel_b<8:0>': 0
+  'dither': 0
 
 output_pins_defaults:
   pwr_pin: VDD

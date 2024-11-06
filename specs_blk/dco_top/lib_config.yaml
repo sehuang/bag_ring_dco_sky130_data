@@ -28,6 +28,11 @@ environments:
       voltages:
         VDD: 1.6
         VSS: 0.0
+    - sim_env: fs_100
+      temperature: 100
+      voltages:
+        VDD: 1.95
+        VSS: 0.0
 
 lut:
   CONSTRAINT:

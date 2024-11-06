@@ -18,6 +18,7 @@ params:
     debug: false
     div_clk_dl_src: pin
     export_pins: false
+    power_layer: 4
 
     flop_params:
       resetable: True
@@ -29,7 +30,7 @@ params:
 
     nand_params:
       seg: 6
-      wn: 110
+      wn: 84
       wp: 128
       vertical_sup: true
 
@@ -57,8 +58,13 @@ params:
       has_outbuf: true
       vertical_sup: true
 
+    core_dl_params:
+      seg_list: [2,2,2]
+      vertical_sup: true
+      con_row_idx: 1
+
     div_clk_dl_params:
-      seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,8,16]
+      seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,8,16]
       vertical_sup: true
 
     sr_rst_dl_params:

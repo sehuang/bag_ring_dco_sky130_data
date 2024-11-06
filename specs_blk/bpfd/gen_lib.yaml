@@ -1,0 +1,158 @@
+dut_class: bag_ring_dco.layout.bpfd.bpfd.BPFD
+exact_cell_names: [BPFDMacro]
+impl_cell: BPFDMacro
+impl_lib: AAA_COSIMBPFD
+lay_class: bag.layout.util.IPMarginTemplate
+layout_type: GDS
+lef_config:
+  detail_layers: [3, 4, 5]
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+name_prefix: sky130
+name_suffix: ''
+root_dir: gen_outputs/bpfd
+
+params:
+  debug: false
+  div_clk_dl_src: pin
+  export_pins: false
+
+  flop_params:
+    resetable: True
+    seg: 4
+    seg_ck: 6
+    w_p: 128
+    w_n: 84
+    vertical_sup: True
+
+  nand_params:
+    seg: 6
+    wn: 84
+    wp: 128
+    vertical_sup: true
+
+  nor_params:
+    seg: 2
+    wn: 84
+    wp: 110
+    vertical_sup: true
+
+  sr_params:
+    seg_dict:
+      fb: 8
+      ps: 8
+      nr: 8
+      rst: 8
+      obuf: 2
+      ibuf: 2
+    w_dict:
+      pfb: 252
+      ps: 252
+      nfb: 84
+      nr: 84
+    has_rstb: false
+    has_inbuf: true
+    has_outbuf: true
+    vertical_sup: true
+
+  core_dl_params:
+    seg_list: [2,2,2]
+    vertical_sup: true
+    con_row_idx: 1
+
+  div_clk_dl_params:
+    seg_list: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,8,16]
+    vertical_sup: true
+
+  sr_rst_dl_params:
+    seg_list: [2,2,2,2,2]
+    dual_output: false
+    vertical_sup: true
+
+  pinfo:
+    tiles:
+      - name: ptap_tile
+      - name: mem_tile
+      - name: ntap_tile
+      - name: mem_tile
+        flip: true
+      - name: ptap_tile
+      - name: mem_tile
+      - name: ntap_tile
+    tile_specs:
+      arr_info:
+        lch: 30
+        top_layer: 4
+        tr_widths:
+          sup: {1: 2}
+          sig: {1: 1}
+        tr_spaces: {}
+        ridx_n: 0
+        ridx_p: -1
+      place_info:
+        ptap_tile:
+          priority: 1
+          bot_mirror: False
+          top_mirror: False
+          row_specs:
+            - mos_type: ptap
+              width: 110
+              threshold: standard
+              bot_wires: []
+              top_wires:
+                data: ['sup']
+                align: CENTER_COMPACT
+        ntap_tile:
+          priority: 1
+          bot_mirror: False
+          top_mirror: False
+          row_specs:
+            - mos_type: ntap
+              width: 84
+              threshold: standard
+              bot_wires: []
+              top_wires:
+                data: ['sup']
+                align: CENTER_COMPACT
+        mem_tile:
+          priority: 0
+          bot_mirror: False
+          top_mirror: False
+          row_specs:
+            - mos_type: nch
+              width: 128
+              threshold: standard
+              bot_wires:
+                data: ['sig<0:3>']
+              top_wires: ['sig<0>', 'sig_hs<0:1>', 'sig<1>']
+              flip: true
+            - mos_type: pch
+              width: 252
+              threshold: standard
+              bot_wires: ['sig<0:2>']
+              top_wires:
+                data: ['sig<0:3>']
+        dl_tile:
+          priority: 2
+          bot_mirror: True
+          top_mirror: True
+          row_specs:
+            - mos_type: nch
+              width: 84
+              threshold: standard
+              bot_wires:
+                data: ['sig<0:2>']
+              top_wires: ['sig']
+              flip: True
+            - mos_type: pch
+              width: 110
+              threshold: standard
+              bot_wires: ['sig<0:1>']
+              top_wires:
+                data: ['sig<0:2>']
+      abut_list:
+        - [['mem_tile', 0], ['ptap_tile', 1]]
+        - [['mem_tile', 1], ['ntap_tile', 0]]
+        - [['dl_tile', 1], ['ntap_tile', 1]]
+        - [['dl_tile', 0], ['ptap_tile', 0]]
+        - [['dl_tile', 1], ['mem_tile', 0]]
