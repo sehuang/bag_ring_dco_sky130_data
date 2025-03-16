@@ -15,7 +15,7 @@ lef_config:
   detail_layers: [3,4,5]
 
 tr_widths: &tr_widths
-  sup: {1: 2, 2: 2, 3: 2, 4: 5, 5: 1}
+  sup: {1: 2, 2: 1, 3: 2, 4: 5, 5: 1}
   sig: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1}
 tr_spaces: &tr_spaces
   !!python/tuple ['sup', '']: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1}
@@ -97,12 +97,12 @@ params:
                     data: ['sig','sup']
                     shared: ['sup']
     ota_params:
-      wn: 84
-      wp: 110
+      wn: 110
+      wp: 144
       seg_diff: 16
       seg_load: 16
-      seg_tail: 8
-      seg_iref: 4
+      seg_tail: 16
+      seg_iref: 8
 
       pinfo:
         tiles:
@@ -156,21 +156,21 @@ params:
                   mos_type: nch
                   threshold: standard
                   top_wires: ['sig']
-                  width: 84
+                  width: 110
                 - bot_wires:
                     data: ['sig<0:2>']
                   flip: true
                   mos_type: nch
                   threshold: standard
                   top_wires: ['sig<0:1>']
-                  width: 84
+                  width: 110
                 - bot_wires: ['sig']
                   mos_type: pch
                   threshold: standard
                   top_wires:
                     data: ['sig<0:2>', sup]
                     shared: [sup]
-                  width: 110
+                  width: 144
                   top_mirror: true
     res_params:
       export_mid: False

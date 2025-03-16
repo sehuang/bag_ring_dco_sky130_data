@@ -1,10 +1,10 @@
 dsn_class: bag_ring_dco.design.ring_dco_optimizer.RingDCODesigner
-root_dir: gen_outputs/big_sweep3
+root_dir: gen_outputs/sch_dco
 impl_lib: AAAFOO_TEST_DCOCELLOPT
 
 dsn_params:
   gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
-  dsn_basename: dsn_dco_2024
+  dsn_basename: dsn_dco_2025
   show_plots: false
   skip_monotone: true
   skip_max_f: true
@@ -15,10 +15,10 @@ dsn_params:
     rtol: 0.05
     spec_constraints:
       # f_min: [1e5, 1e8]
-      # targ_kt: [null, -1e-15]
-      f_min: [null, 5e8]
-      f_max: [5e8, null]
-      targ_df: [1, 10]
+      targ_kt: [null, -4e-12]
+      f_min: [null, null]
+      f_max: [null, null]
+      # targ_df: [null, 6e8]
       # f_max: [5e8, null]
       # i_max: [null, 1.0]
     var_constraints:
@@ -32,9 +32,9 @@ dsn_params:
     c_load: 1e-15
 
   dsn_swp_params:
-    rows: {start: 2, stop: 10, num: 9}
-    col_m: {start: 1, stop: 2, num: 2}
-    stages: {start: 3, stop: 7, num: 3}
+    rows: {start: 2, stop: 100, num: 5}
+    col_m: {start: 1, stop: 3, num: 3}
+    stages: {start: 3, stop: 13, num: 6}
     seg: {start: 2, stop: 10, num: 5}
 
   # env_list: [ff_125, ss_m40]
@@ -55,7 +55,7 @@ dsn_params:
     ramp_vdd: true
     estimate: true
     pn_meas_pts: [19]
-    f_targ: 1e8 #568e6
+    f_targ: 8e8 #568e6
     total_pts: 6
     model_type: 'pchip'
     signoff_options:
