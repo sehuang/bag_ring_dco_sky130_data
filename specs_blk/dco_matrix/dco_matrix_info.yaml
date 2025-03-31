@@ -1,0 +1,35 @@
+lib_name: AAAFOO_DCOEXPERIMENT2
+cell_name: AnalogDCOMacro
+in_terms:  # must be SAME ORDER as pins in extracted netlist
+  - fcw_fine<0>
+  - fcw_fine<1>
+  - fcw_fine<2>
+  - fcw_fine<3>
+  - fcw_fine<4>
+  - fcw_fine<5>
+  - rowSelect<1>
+  - rowSelect<2>
+  - rowSelect<3>
+  - rowSelect<4>
+  - rowSelect<5>
+  - rowSelect<0>
+  - columnSelect<0>
+  - columnSelect<1>
+  - columnSelect<2>
+  - columnSelect<3>
+out_terms:  # must be SAME ORDER as pins in extracted netlist
+  - Stage<0>
+  - Stage<1>
+  - Stage<2>
+  - Stage<3>
+  - Stage<4>
+io_terms:  # must be SAME ORDER as pins in extracted netlist
+  - VSS
+  - VDDH
+  - VDD
+nets:
+  - dither
+props:
+  {}
+is_prim: false
+ignore: false

@@ -1,7 +1,7 @@
 dut_class: xbase.layout.mos.top.GenericWrapper
 exact_cell_names: [AnalogDCOMacro]
 impl_cell: AnalogDCOMacro
-impl_lib: AAAFOO_DCOEXPERIMENT
+impl_lib: AAAFOO_DCOEXPERIMENT2
 lay_class: bag.layout.util.IPMarginTemplate
 layout_type: GDS
 lef_config:
@@ -10,20 +10,20 @@ model_supply_wrap_mode: TOP
 model_type: VERILOG
 name_prefix: sky130
 name_suffix: ''
-root_dir: gen_outputs/ring_dco_stdcells/current_controlled_matrix
+root_dir: gen_outputs/ring_dco_stdcells/current_controlled_matrix2
 
 params:
   cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
-  draw_taps: true
+  draw_taps: False
   params:
     rows: 20
     cols: 10
-    stages: 5
+    stages: &STAGES 5
     seg: 4
     wn: 84
     wp: 110
     show_pins: true
-    mid_stage_pins: true
+    mid_stage_pins: false
     dummy_ring: true
     group_parity: False
     buffered: true
@@ -34,9 +34,9 @@ params:
     lvl_shifted: true
 
     ictl_params:
-      fine_fcw_width: 6
-      stages: 5
-      src_m: 1.5
+      fine_fcw_width: 7
+      stages: *STAGES
+      src_m: 1
       show_bias_pins: False
       unit_cell_params:
         wp: 110
@@ -166,7 +166,7 @@ params:
               - mos_type: pch
                 width: 110
                 threshold: standard
-                bot_wires: [ 'sig<0:4>' ]
+                bot_wires: [ 'sig<0:5>' ]
                 top_wires:
                   data: [ 'sig<0:2>', 'sup' ]
                   shared: [ 'sup' ]
