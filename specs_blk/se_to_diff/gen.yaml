@@ -1,0 +1,52 @@
+dut_class: bag3_digital.layout.stdcells.util.STDCellWrapper
+impl_lib: AAA_SE2DIFF
+impl_cell: AA_se2diff
+root_dir: gen_outputs/se2diff
+
+
+tr_widths: &TR_WIDTHS
+  sup: {2: 2, 3: 2, 4: 2}
+  sig: {1: 1, 2: 1, 3: 1, 4: 1}
+tr_spaces: &TR_SPACES
+  !!python/tuple ['sup', '']: {2: 1, 3: 1, 4: 1}
+  !!python/tuple ['sig', '']: {2: 0, 3: 0, 4: 0}
+  !!python/tuple ['sig', 'sup']: {4: 2}
+
+params:
+  cls_name: bag3_digital.layout.stdcells.se_to_diff.SingleToDiff
+  draw_taps: True
+  params:
+    invp_params_list:
+      - seg: 2
+      - seg: 4
+    invn_params_list:
+      - seg: 2
+      - seg: 2
+      - seg: 4
+    pg_params: {seg: 2}
+
+    pinfo:
+      lch: 30
+      top_layer: 4
+      row_specs:
+        - mos_type: nch
+          width: 84
+          threshold: standard
+          bot_wires:
+            data: ['sup', 'sig<0:1>']
+            shared: ['sup']
+          top_wires: ['sig<0:1>']
+          flip: True
+        - mos_type: pch
+          width: 110
+          threshold: standard
+          bot_wires: ['sig<0:1>']
+          top_wires:
+            data: ['sig<0:1>', 'sup']
+            shared: ['sup']
+      tr_widths:
+        sup: {2: 2, 3: 2, 4: 2}
+        sig: {2: 1, 3: 2, 4: 2}
+      tr_spaces:
+        !!python/tuple ['sup', '']: {2: 1, 3: 1, 4: 1}
+        !!python/tuple ['sig', '']: {2: 0, 3: 0, 4: 0}

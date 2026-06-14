@@ -1,14 +1,16 @@
 dut_class: xbase.layout.mos.top.GenericWrapper
 impl_lib: AAA_INV_CHAIN_TAP_ROWS
-impl_cell: AA_inv_chain
+impl_cell: AA_output_driver
 root_dir: gen_outputs/inv_chain_tap_rows
+name_prefix: "out_drv_"
+exact_cell_names: ['AA_output_driver']
 
 params:
   cls_name: bag3_digital.layout.stdcells.inv_chain_gr.InvChainCoreWithTapRows
 
   params:
-    seg_list: [5, 9]
-    dual_output: True
+    seg_list: [10,40,160]
+    dual_output: False
 
     pinfo:
       tiles:
@@ -22,7 +24,7 @@ params:
           top_layer: 3
           tr_widths:
             sup: {1: 2, 2: 2, 3: 2}
-            sig: {1: 1, 2: 2, 3: 2}
+            sig: {1: 1, 2: 2, 3: 1}
           tr_spaces:
             !!python/tuple [sup, '']: {1: 1, 2: 1, 3: 1}
             !!python/tuple [sig, '']: {1: 0, 2: 0, 3: 0}

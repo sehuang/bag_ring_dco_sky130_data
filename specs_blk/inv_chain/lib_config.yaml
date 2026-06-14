@@ -1,0 +1,84 @@
+revision: "2020.0"
+precision: 4
+units:
+  voltage: 1.0
+  current: 1.0e-3
+  time: 1.0e-12
+  capacitance: 1.0e-15
+  resistance: 1.0e3
+  power: 1.0e-6
+
+environments:
+  nom_voltage_type: VDD
+  name_format: "{sim_env}_{VDD}"
+  voltage_precision: 3
+  sim_envs:
+    - sim_env: tt_25
+      temperature: 25
+      voltages:
+        VDD: 1.8
+        VSS: 0.0
+    - sim_env: ff_m40
+      temperature: -40
+      voltages:
+        VDD: 1.95
+        VSS: 0.0
+    - sim_env: ss_100
+      temperature: 100
+      voltages:
+        VDD: 1.6
+        VSS: 0.0
+    - sim_env: fs_100
+      temperature: 100
+      voltages:
+        VDD: 1.95
+        VSS: 0.0
+
+lut:
+  CONSTRAINT:
+    # constrained pin transition
+    trf_in: [5.0e-12, 16.0e-12, 49.0e-12, 152.0e-12, 475.0e-12]
+    # related pin transition
+    trf_src: [5.0e-12, 16.0e-12, 49.0e-12, 152.0e-12, 475.0e-12]
+  DELAY:
+    # input net transition
+    trf_src: [5.0e-12, 16.0e-12, 49.0e-12, 152.0e-12, 475.0e-12]
+    # total output net capacitance
+    cload: [0.32e-15, 1.57e-15, 7.65e-15, 16.9e-15, 82.4e-15]
+  MAX_CAP:
+    # frequency
+    freq: [50.0e6, 400.0e6, 1.6e9]
+  DRIVE_WVFM:
+    # input net transition
+    trf_src: [10.0e-12, 19.0e-12, 70.0e-12, 475.0e-12]
+    # normalized voltage
+    vout: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+norm_drv_wvfm:
+  - name: "driver_waveform"
+    val:
+      - [0, 3.3e-12, 8.3e-12, 11.7e-12, 18.3e-12]
+      - [0, 6.3e-12, 15.8e-12, 22.2e-12, 34.8e-12]
+      - [0, 23.3e-12, 58.3e-12, 81.7e-12, 128.3e-12]
+      - [0, 165.3e-12, 413.3e-12, 578.7e-12, 909.3e-12]
+
+thresholds:
+  slew_derate: 1
+  input_fall: 50
+  input_rise: 50
+  output_fall: 50
+  output_rise: 50
+  lower_fall: 10
+  lower_rise: 10
+  upper_fall: 90
+  upper_rise: 90
+
+defaults:
+  threshold_voltage_group: nom
+  fanout_load: 1
+  cell_leakage_power: 0
+  inout_pin_cap: 0
+  input_pin_cap: 0
+  output_pin_cap: 0
+  leakage_power_density: 0
+  max_transition: 10.0e-9

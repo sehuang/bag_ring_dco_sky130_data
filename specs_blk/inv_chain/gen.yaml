@@ -8,8 +8,9 @@ params:
   draw_taps: True
 
   params:
-    seg_list: [4, 8]
-    dual_output: True
+    seg_list: [2,2,2,2,2]
+    dual_output: False
+    vertical_sup: True
 
     pinfo:
       lch: 30
@@ -19,17 +20,15 @@ params:
           width: 84
           threshold: standard
           bot_wires:
-            data: ['sup', 'sig<0:1>']
-            shared: ['sup']
-          top_wires: ['sig']
-          flip: True
+            data: ['sig<0:3>']
+          top_wires: ['sig<0>', 'sig_hs<0:1>', 'sig<1>']
+          flip: true
         - mos_type: pch
           width: 110
           threshold: standard
-          bot_wires: ['sig']
+          bot_wires: ['sig<0:2>']
           top_wires:
-            data: ['sig<0:1>', 'sup']
-            shared: ['sup']
+            data: ['sig<0:3>']
       tr_widths:
         sup: {1: 2, 2: 2, 3: 2}
         sig: {1: 2, 2: 2, 3: 2}

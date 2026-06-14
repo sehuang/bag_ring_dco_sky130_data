@@ -1,0 +1,64 @@
+lay_class: bag.layout.util.IPMarginTemplate
+impl_lib: AAA_SR_LATCH
+impl_cell: AA_SR_LATCH
+root_dir: gen_outputs/ip_blocks/AA_sr_latch
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+layout_type: GDS
+name_prefix: ''
+name_suffix: ''
+exact_cell_names: [AA_sr_latch]
+
+lef_config:
+  detail_layers: [3, 4, 5]
+
+params:
+  cls_name: bag3_digital.layout.stdcells.util.STDCellWrapper
+  params:
+    cls_name: bag3_digital.layout.sampler.sr_latch.SRLatchSymmetric
+    draw_taps: false
+
+    params:
+      seg_dict:
+        fb: 1
+        ps: 2
+        nr: 2
+        rst: 2
+        obuf: 2
+        ibuf: 2
+      w_dict:
+        pfb: 110
+        ps: 110
+        nfb: 84
+        nr: 84
+      has_rstb: false
+      has_inbuf: true
+      has_outbuf: true
+
+      pinfo:
+        lch: 30
+        top_layer: 4
+        row_specs:
+        - mos_type: nch
+          width: 84
+          threshold: standard
+          bot_wires:
+            data: ['sup','sig<0:1>']
+            shared: ['sup']
+          top_wires: ['sig<0>', 'sig_hs<0:1>', 'sig<1>']
+          flip: true
+        - mos_type: pch
+          width: 110
+          threshold: standard
+          bot_wires: ['sig<0:1>']
+          top_wires:
+            data: ['sig<0:1>', 'sup']
+            shared: ['sup']
+        tr_widths:
+          sup: {2: 2}
+          sig: {2: 1}
+        tr_spaces: {}
+
+model_params:
+  view_name: ''
+  delay: 20

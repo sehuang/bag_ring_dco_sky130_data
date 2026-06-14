@@ -1,0 +1,54 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/pulse_generator/min_inv_gen.yaml
+
+props:
+  cell_description: "N2 Inverter"
+pwr_pins:
+  VDD: VDD
+gnd_pins:
+  VSS: VSS
+stdcell_pwr_pins: [VPWR, VGND]
+
+input_pins_defaults:
+  pwr_pin: VDD
+  gnd_pin: VSS
+  dw_rise: driver_waveform
+  dw_fall: driver_waveform
+
+input_pins:
+  - name: 'in'
+    defaults:
+      cap_guess: 50.0e-15
+      logic: COMB
+
+inout_pins_defaults: {}
+inout_pins: {}
+
+cond_defaults:
+  in: 0
+
+output_pins_defaults:
+  pwr_pin: VDD
+  gnd_pin: VSS
+  max_fanout: 20
+  func: ""
+
+output_pins:
+  - name: out
+    func: "INV Output"
+    cap_info:
+      max_cap: 50.0e-15
+
+
+# seq_timing:
+#   test:
+#     tbm_cls: bag3_testbenches.measurement.digital.flop.array.FlopArrayTimingTB
+#     fake: True
+#     flop_params:
+#       out_pin: 'Stage<1>'
+#       clk_pin: Stage<0>
+#       in_pin: 'vdac_set<0>'
+#     c_load: 50.0e-15
+
+min_fanout: 0.5
+input_cap_min: 1.0e-15
+input_cap_range_scale: 0.2

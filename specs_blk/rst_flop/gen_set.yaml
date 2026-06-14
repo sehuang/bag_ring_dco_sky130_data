@@ -1,0 +1,40 @@
+dut_class: bag3_digital.layout.stdcells.util.STDCellWrapper
+impl_lib: AAA_SET_FLOP
+impl_cell: AA_set_flop
+root_dir: gen_outputs/set_flop
+
+params:
+  cls_name: bag3_digital.layout.stdcells.memory.FlopCore
+  draw_taps: True
+
+  params:
+    resetable: True
+    seg: 2
+#    seg_ck: 2
+    w_p: 110
+    w_n: 84
+    rst_type: SET
+
+    pinfo:
+      lch: 30
+      top_layer: 4
+      row_specs:
+        - mos_type: nch
+          width: 84
+          threshold: standard
+          bot_wires:
+            data: ['sup', 'sig<0:1>']
+            shared: ['sup']
+          top_wires: ['sig<0:1>']
+          flip: True
+        - mos_type: pch
+          width: 110
+          threshold: standard
+          bot_wires: ['sig<0:2>']
+          top_wires:
+            data: ['sig<0:1>', 'sup']
+            shared: ['sup']
+      tr_widths:
+        sup: {1: 2}
+        sig: {1: 1}
+      tr_spaces: {}
