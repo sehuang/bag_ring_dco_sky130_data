@@ -45,7 +45,7 @@ params:
     ictl_v2: true
 
     ictl_params:
-      fine_fcw_width: 3
+      fine_fcw_width: 6
       show_bias_pins: False
       seg_p_src: 2
       seg_p_cpy: 1

@@ -27,6 +27,7 @@ params:
       seg_p_cpy: 1
       seg_n_cpy: 1
       show_bias_pins: False
+      dither: True
       pin_layer: 3
       unit_cell_params:
         wp: 110

@@ -6,7 +6,7 @@ meas_params:
   # Must match the DUT gen.yaml (drives the code decode + Stage cap count).
   fine_fcw_width: 5
   stages: 3
-  sim_envs: [tt_25]
+  sim_envs: [ss_m40, tt_25, ff_125]
   plot_res: true
   # Optional: restrict the swept codes (default = all 2**fine_fcw_width).
   # codes: [0, 16, 31]
@@ -17,13 +17,17 @@ meas_params:
       fcw_fine: [VSS, VDD_max]
     sim_params:
       c_load: 800e-15      # emulates the coarse rail-driver loading on each Stage net
-      t_sim: 2e-06
+      # Fixed window sized for the SLOWEST corner: ss_m40 oscillates near ~600 kHz
+      # (~1.7us period), so a shorter window mis-flags it as dead. 10us gives the
+      # slow corner enough clean periods; fast corners just get many more.
+      t_sim: 10e-06
       t_rf: 1e-12
       t_per: 8e-11
       t_rst: 1e-11
       t_rst_rf: 0.0
       t_init: 1e-9
     sup_values:
-      VDD_max: {tt_25: 1.8}
+      # nominal supply at every corner -> isolates the process+temperature effect
+      VDD_max: {ss_m40: 1.8, tt_25: 1.8, ff_125: 1.8}
       VSS: 0.0
   tran_options: {errpreset: conservative}
