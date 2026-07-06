@@ -1,0 +1,92 @@
+lay_class: bag.layout.util.IPMarginTemplate
+impl_lib: AAA_ICTL_ROW_V2_PA
+impl_cell: AA_ictl_row_v2_pa
+root_dir: gen_outputs/ring_dco_stdcells/AA_ictl_row_v2_pa
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+layout_type: GDS
+name_prefix: 'sky130'
+name_suffix: ""
+exact_cell_names: [AA_ictl_row_v2_pa]
+
+lef_config:
+  detail_layers: [3,4,5]
+
+params:
+  cls_name: bag3_digital.layout.stdcells.util.STDCellWrapper
+  params:
+    cls_name: bag_ring_dco.layout.ictl_row_v2.ICtlRowV2
+    draw_taps: True
+
+    params:
+      wp: 110
+      wn: 84
+      fine_fcw_width: 8
+      sub_lsb_bits: 2
+      stages: 3
+      seg_p_src: 2
+      seg_p_cpy: 1
+      seg_n_cpy: 1
+      show_bias_pins: False
+      dither: True
+      pin_layer: 3
+      unit_cell_params:
+        wp: 110
+        wn: 84
+        seg_mn_mir: 2
+        seg_mp_mir: 2
+        seg_inv: 2
+        vertical_sup: True
+
+      pinfo:
+        tiles:
+          - name: core_tile
+        tile_specs:
+          arr_info:
+            lch: 30
+            top_layer: 3
+            tr_widths:
+              sup: { 2: 1 }
+              sig: { 2: 1 }
+            tr_spaces: {}
+            ridx_n: 0
+            ridx_p: -1
+          place_info:
+            ptap_tile:
+              priority: 1
+              bot_mirror: False
+              top_mirror: False
+              row_specs:
+                - mos_type: ptap
+                  width: 4
+                  threshold: ulvt
+                  bot_wires: []
+                  top_wires:
+                    data: ['sup']
+                    align: CENTER_COMPACT
+            core_tile:
+              priority: 2
+              bot_mirror: False
+              top_mirror: False
+              row_specs:
+                - mos_type: nch
+                  width: 84
+                  threshold: standard
+                  bot_wires:
+                    data: [ 'sup', 'sig<0:11>' ]
+                    shared: [ 'sup' ]
+                  top_wires: [ 'sig<0:11>' ]
+                  flip: True
+                - mos_type: pch
+                  width: 110
+                  threshold: standard
+                  bot_wires: [ 'sig<0:13>' ]
+                  top_wires:
+                    data: [ 'sig<0:5>', 'sup' ]
+                    shared: [ 'sup' ]
+          abut_list: []
+
+      tile0: 0
+      tile1: 1
+      tile_vss: 0
+      tile_vdd: 2
