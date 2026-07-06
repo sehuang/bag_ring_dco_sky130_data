@@ -72,16 +72,16 @@ params:
                   width: 84
                   threshold: standard
                   bot_wires:
-                    data: [ 'sup', 'sig<0:9>' ]
+                    data: [ 'sup', 'sig<0:3>' ]     # DS: net3(0,shared) vbiasp(1) vbiasn(2) dither(3)
                     shared: [ 'sup' ]
-                  top_wires: [ 'sig<0:9>' ]
+                  top_wires: [ 'sig<0:6>' ]         # GATE: vbiasn(0) fcw(1:5) dither(6)
                   flip: True
                 - mos_type: pch
                   width: 110
                   threshold: standard
-                  bot_wires: [ 'sig<0:13>' ]
+                  bot_wires: [ 'sig<0:1>' ]
                   top_wires:
-                    data: [ 'sig<0:5>', 'sup' ]
+                    data: [ 'sig<0:1>', 'sup' ]
                     shared: [ 'sup' ]
           abut_list: []
 
