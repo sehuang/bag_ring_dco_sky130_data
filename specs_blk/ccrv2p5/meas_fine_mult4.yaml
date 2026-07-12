@@ -1,0 +1,35 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ccrv2p5/gen.yaml
+meas_class: bag_ring_dco.measurement.ictl_row_freq_meas.IctlRowFreqMeas
+meas_name: ccrv2p5_fine_mult4
+meas_rel_dir: meas
+meas_params:
+  fine_fcw_width: 5
+  stages: 3
+  sim_envs: [ss_m40, tt_25, ff_125]
+  plot_res: true
+  # mult=4: all four enable legs ON (active-high) -> base + 4 unary legs multiply.
+  # This is the HIGH band; the fcw_fine curve here should sit above the mult0 band,
+  # and its bottom should overlap the mult0 top (gapless) at each corner.
+  static_pins:
+    mult_ctrl<0>: vdd
+    mult_ctrl<1>: vdd
+    mult_ctrl<2>: vdd
+    mult_ctrl<3>: vdd
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]     # driven statically below, but the TB needs its rail map
+    sim_params:
+      c_load: 800e-15
+      t_sim: 10e-06
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: {ss_m40: 1.8, tt_25: 1.8, ff_125: 1.8}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

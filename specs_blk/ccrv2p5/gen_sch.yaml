@@ -1,0 +1,38 @@
+dut_class: bag_ring_dco.schematic.ccrv2p5.bag_ring_dco__ccrv2p5
+impl_lib: AAA_CCRV2P5
+impl_cell: AA_ccrv2p5_sch
+root_dir: gen_outputs/ring_dco_stdcells/AA_ccrv2p5_sch
+params:
+  lch: 0.15
+  w_p: 0.55
+  w_n: 0.42
+  th_p: standard
+  th_n: standard
+  stages: 3
+  fine_fcw_width: 5
+  pedestal_w: 4
+  mult_leg_weights: [1, 1, 1, 1]
+  mult_ao_w: 0.55
+  mult_ao_m: 4
+  inv_params:
+    lch: 0.15
+    w_p: 0.55
+    w_n: 0.42
+    th_p: standard
+    th_n: standard
+    seg: 1
+  unit_cell_params:
+    lch: 0.15
+    w_p: 0.55
+    w_n: 0.42
+    th_p: standard
+    th_n: standard
+    seg_mp_mir: 6
+    seg_mn_mir: 6
+    seg_inv: 6
+  seg_p_src: 1
+  seg_p_cpy: 1
+  seg_n_cpy: 1
+  seg_n_mult: 1
+  seg_dum: 0
+  show_bias_pins: True
