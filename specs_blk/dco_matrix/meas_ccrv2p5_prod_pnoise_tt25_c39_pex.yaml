@@ -1,0 +1,87 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv2p5_prod_pnoise_tt25_c39_pex
+meas_rel_dir: meas
+meas_params:
+  # Single-op-point post-PEX pnoise at the tt_25 660-lock rung: code 1264 =
+  # coarse 39, fine 16 (code = coarse*32 + fine). mult0 (all legs OFF).
+  ictl_v2: true
+  # Single-op-point mode: test_code+test_freq (ring_dco_meas.py:493) drives codes=[test_code]
+  # directly, skipping the min_code pop (:291) that empties a 1-element incl_list -> the empty-set crash.
+  test_code: 1264
+  test_freq: 660e6
+  incl_list: [1264]
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+  meas: ['freq', 'pnoise']
+  sim_envs: [tt_25]
+  freq_sim_periods: 400
+  max_attempts: 4
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  skip_pss_nonconverge: true
+  pnoise_sim_timeout: 5400
+  pn_meas_pts: [19]
+  f_targ: 2e9
+  sweep_options:
+    type: LOG
+    start: 1e3
+    stop: 1e10
+    num: 100
+  pss_options:
+    harms: 25
+    errpreset: conservative
+    autotstab: yes
+    tstab: 0.0
+    autosteady: 2
+    saveinit: yes
+    ic: node
+    skipdc: sigrampup
+    write: "pss_ns"
+    writefinal: "pss_final"
+    swapfile: "pss_swap"
+    checkpss: yes
+    method: gear2only
+    tstabmethod: gear2only
+    relref: alllocal
+    inexactNewton: yes
+    annotate: steps
+    ppv: no
+    cmin: 10e-18
+    gmin: 1e-15
+    oscic: skip
+    useprevic: ns
+    maxperiods: 50
+  pnoise_options:
+    start: 1e3
+    stop: 1e10
+    annotate: steps
+    sweeptype: relative
+    relharmnum: 5
+    maxsideband: 15
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_25: 1.8}
+      VDD_min: {tt_25: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

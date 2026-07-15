@@ -1,0 +1,44 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv2p5_prod_trim_mult0_tt_m40_pex
+meas_rel_dir: meas
+meas_params:
+  # POST-PEX tt_m40 (INFO/promoted-cold) fine TRIM at the extracted 660-lock rung c45
+  # (schem lock was c15). mult0 (all legs OFF). code = coarse*32 + fine.
+  #   1440..1471 = coarse 45, fine 0..31 ; 1472 = coarse 46, fine 0 (neighbor -> step)
+  ictl_v2: true
+  incl_list: [1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1451, 1452, 1453, 1454, 1455, 1456, 1457, 1458, 1459, 1460, 1461, 1462, 1463, 1464, 1465, 1466, 1467, 1468, 1469, 1470, 1471, 1472]
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+  meas: ['freq']
+  sim_envs: [tt_m40]
+  freq_sim_periods: 400
+  max_attempts: 4
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_m40: 1.8}
+      VDD_min: {tt_m40: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}
