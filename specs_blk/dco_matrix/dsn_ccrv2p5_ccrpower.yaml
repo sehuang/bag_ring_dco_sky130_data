@@ -1,0 +1,71 @@
+dsn_class: bag_ring_dco.design.ccrv2p5_designer.CCRv2p5Designer
+# CCR POWER char (schematic, no -x): RMS supply power breakdown at MAX actuation (sec4.2),
+# maxmult vs mult0 delta -> mult_legs + base_rest, largest named. Isolated ccrv2p5_dsn_ccrpower_*.
+root_dir: gen_outputs/ccrv2p5_dsn_ccrpower
+impl_lib: ccrv2p5_dsn_ccrpower
+
+dsn_params:
+  matrix_gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+  dsn_basename: dsn_ccrv2p5_ccrpower_2026
+
+  ccr_power_char: True
+  char_segs: [2, 8, 16]
+  char_pedestal: 4
+  power_settle_periods: 4.0
+  power_avg_periods: 8.0
+
+  seg_min: 2
+  seg_max: 16
+  seg_step: 2
+  fcw_width_min: 3
+  fcw_width_max: 8
+  pedestal_min: 1
+  pedestal_max: 8
+  pedestal_step: 1
+
+  sim_envs: [tt_25, ff_m40]
+  debug: True
+
+  # mode sets meas=['power_tran'], power_code=max-actuation, and toggles extra_loads
+  # (maxmult/mult0) per run -- the spec extra_loads is a placeholder (overwritten).
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: false
+    plot_res: false
+    serialize: false
+    make_model: false
+    estimate: false
+    meas: ['power_tran']
+    test_code: 1296
+    test_freq: 672e6
+    total_pts: 1
+    pts_per_coarse: 1
+    max_attempts: 4
+    freq_sim_periods: 400
+    fine_sim_periods: 100
+    extra_loads:            # placeholder; _power_tran_run overwrites (maxmult / mult0 toggle)
+      - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+      - {pin: 'dither', type: vdc, value: '0'}
+    export_lay: True
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+        mult_ctrl: [VSS, VDD_max]
+        dither: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+      sup_values:
+        VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8, ff_m40: 1.925}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.6, ff_m40: 1.5}
+        VSS: 0.0
+    tran_options: {errpreset: conservative}

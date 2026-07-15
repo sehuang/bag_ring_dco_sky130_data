@@ -1,0 +1,67 @@
+dsn_class: bag_ring_dco.design.ccrv2p5_designer.CCRv2p5Designer
+# COARSE PROBE (run WITH -x for ABSOLUTE freq): sweep coarse codes at mult0 (mid-fine) on
+# THIS anchor matrix to find the TRUE 660-lock coarse (the ratiocal anchor ran at coarse-40
+# = ~810/925 MHz, ABOVE 660 -> nbits understated). ONE extract, N cheap coarse sims.
+root_dir: gen_outputs/ccrv2p5_dsn_coarseprobe
+impl_lib: ccrv2p5_dsn_coarseprobe
+
+dsn_params:
+  matrix_gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+  dsn_basename: dsn_ccrv2p5_coarseprobe_2026
+
+  coarse_probe: True
+  probe_coarse_list: [28, 30, 32, 34, 36, 38, 40]   # brackets ~660 given c40~810 (tt)/~925 (ff)
+  probe_target_hz: 660.0e6
+
+  seg_min: 2
+  seg_max: 16
+  seg_step: 2
+  fcw_width_min: 3
+  fcw_width_max: 8
+  pedestal_min: 1
+  pedestal_max: 8
+  pedestal_step: 1
+
+  sim_envs: [tt_25, ff_m40]
+  debug: True
+
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: false
+    plot_res: false
+    serialize: false
+    make_model: false
+    estimate: false
+    meas: ['fine_freq']       # mode builds incl_list from probe_coarse_list
+    test_code: 1296
+    test_freq: 672e6
+    total_pts: 1
+    pts_per_coarse: 1
+    max_attempts: 4
+    freq_sim_periods: 400
+    fine_sim_periods: 100
+    extra_loads:              # MULT0: switchable legs OFF; always-on base stays on
+      - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+      - {pin: 'dither', type: vdc, value: '0'}
+    export_lay: True
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+        mult_ctrl: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+      sup_values:
+        VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8, ff_m40: 1.925}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.6, ff_m40: 1.5}
+        VSS: 0.0
+    tran_options: {errpreset: conservative}

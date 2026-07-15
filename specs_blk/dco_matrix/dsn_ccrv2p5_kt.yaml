@@ -1,0 +1,80 @@
+dsn_class: bag_ring_dco.design.ccrv2p5_designer.CCRv2p5Designer
+# KT CHAR (schematic, no -x): realized fine KDCO(seg) per corner at mult0/coarse-40, so the
+# KT gate can judge seg8/seg16 admissibility. Isolated ccrv2p5_dsn_kt_* namespace.
+root_dir: gen_outputs/ccrv2p5_dsn_kt
+impl_lib: ccrv2p5_dsn_kt
+
+dsn_params:
+  matrix_gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+  dsn_basename: dsn_ccrv2p5_kt_2026
+
+  kt_char: True
+  char_segs: [2, 8, 16]       # length-feasible segs of interest (2 = anchor reference)
+  char_pedestal: 4
+  coarse_step_source: reports/ccrv2p5_prod_coarse_scan_pex.csv   # unused by kt_char; satisfies async_design setup
+
+  # 660 KT target (locksmith dco_reqspecs 2026-07-14): static per-FINE-CODE LSB.
+  # 226.6 kHz/code = 2^W(=3) * KT_target(6.5e-14 s) / T0^2. CEILING-sense gate: finer=favorable.
+  # NOT 28.3 kHz (post-dither quantum, /2^W); NOT 5.10 MHz (corrupted #29 op_coarse=71).
+  reqspec:
+    kt_target_hz: 226.6e3
+  kt_ceiling_hz: 300.0e3      # ~upper admissible (dither headroom); >this misses
+  kt_bits_max: 8             # LSB = fine_range/2^bits must land <= ceiling within <=8 bits
+  kt_rtol: 0.25
+  # ratio-cal ratio(pex/sch) measured 2026-07-14 (box7gwi9j) -> ABSOLUTE KDCO
+  sch_pex_ratio: {tt_25: 0.475, ff_m40: 0.450}
+
+  dnl_spec: {ratio_max: 2.5, settle_ddf_frac: 0.10, sample_stride: 3, force_codes: [0, 1]}
+
+  seg_min: 2
+  seg_max: 16
+  seg_step: 2
+  fcw_width_min: 3
+  fcw_width_max: 8
+  pedestal_min: 1
+  pedestal_max: 8
+  pedestal_step: 1
+
+  sim_envs: [tt_25, ff_m40]
+  debug: True
+
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: false
+    plot_res: false
+    serialize: false
+    make_model: false
+    estimate: false
+    meas: ['fine_freq']
+    test_code: 1296         # coarse 40 (~672 MHz mult0) op-point; DNL/KDCO sweep base
+    test_freq: 672e6
+    total_pts: 1
+    pts_per_coarse: 1
+    max_attempts: 4
+    freq_sim_periods: 400
+    fine_sim_periods: 100
+    extra_loads:            # MULT0: switchable legs OFF; always-on base (mult_ao_m=4) stays on
+      - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+      - {pin: 'dither', type: vdc, value: '0'}
+    export_lay: True
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+        mult_ctrl: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+      sup_values:
+        VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8, ff_m40: 1.925}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.6, ff_m40: 1.5}
+        VSS: 0.0
+    tran_options: {errpreset: conservative}

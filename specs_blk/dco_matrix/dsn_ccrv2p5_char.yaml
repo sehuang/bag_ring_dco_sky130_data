@@ -1,0 +1,96 @@
+dsn_class: bag_ring_dco.design.ccrv2p5_designer.CCRv2p5Designer
+# BOUNDED schematic char (isolated ccrv2p5_dsn_* namespace, BLF-confirmed). Firm
+# fine_trim(seg) -> firm nbits vs N_max. Never a shared/prod lib; avoids AAA_CCRV2P5*,
+# AAA_ICTL_V2_MATRIX_PATHA, AAAFOO_DCO_FULLCHAR, ccrv2p5_prod_* meas names.
+root_dir: gen_outputs/ccrv2p5_dsn_char
+impl_lib: ccrv2p5_dsn_char
+
+dsn_params:
+  matrix_gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+  dsn_basename: dsn_ccrv2p5_char_2026
+
+  # ---- BOUNDED char controls ----
+  char_only: True
+  char_segs: [2, 8, 16]       # small seg set spanning the sweep (firm fine_trim slope)
+  char_pedestal: 4            # matrix default pedestal_w for the first firm nbits pass
+  char_dnl: False             # fine_trim only first (bounded Spectre load); DNL fast-follow
+
+  # ---- coarse per-corner LOCAL-at-operating step (Q3 prereq input; coordinator) ----
+  coarse_step_override: {tt_25: 12.0e6, ff_m40: 20.0e6}
+  coarse_step_source: reports/ccrv2p5_prod_coarse_scan_pex.csv
+  coarse_step_reduce: max
+
+  # ---- gates ----
+  dnl_spec: {ratio_max: 2.5, settle_ddf_frac: 0.10, sample_stride: 3, force_codes: [0, 1]}
+  coverage: {margin: 1.2, fine_trim: post_pedestal_effective}
+  length: {shared_row: true, buffers_mode: strict}   # N_max=4 strict (3-stage)
+  rung_band: [1, 24]
+  kt_rtol: 0.25
+
+  # ---- search bounds (used only to clamp fcw_width; char sweeps char_segs) ----
+  seg_min: 2
+  seg_max: 16
+  seg_step: 2
+  fcw_width_min: 3
+  fcw_width_max: 8
+  pedestal_min: 1
+  pedestal_max: 8
+  pedestal_step: 1
+
+  sim_envs: [tt_25, ff_m40]
+  debug: True
+
+  # meas config MIRRORS the proven ccrv2p5 prod trim recipe
+  # (meas_ccrv2p5_prod_trim_maxmult_tt_25_run.yaml), NOT the pre-ccrv2p5 parent. The
+  # ccrv2p5 matrix adds mult_ctrl<0:3> + dither pins that make_load_list_for_code does
+  # NOT drive -> they FLOAT unless extra_loads drives them; a floating mult_ctrl breaks
+  # the always-on current mirror (VDCSUP convergence failure -> dead ring -> NaN trim).
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: false
+    plot_res: false
+    serialize: false
+    make_model: false
+    estimate: false
+    meas: ['fine_freq_range']
+    # MULT0 660-region operating point, CO-LOCATED with BLF's #22 mult0 coarse_step
+    # (12/20 MHz override). tt_25 660 sits at coarse ~40 (abs_code ~1296, ~672 MHz) at
+    # mult0. test_code 1296 -> fine_freq_range base 1280 (coarse 40), codes 1280/1281/
+    # 1311/1312; in-range for fcw_width=5 (max_code = 8*9*32 = 2304).
+    test_code: 1296
+    test_freq: 672e6
+    total_pts: 1
+    pts_per_coarse: 1
+    max_attempts: 4
+    freq_sim_periods: 400
+    fine_sim_periods: 100
+    # MULT0: switchable legs OFF (mult_ctrl=0); the always-on base (mult_ao_m=4) stays on
+    # automatically -- this is the mult0 config the #22 scan used, so coarse_step and
+    # fine_trim share the operating bias. dither tied off (0) to define the node
+    # make_load_list_for_code leaves floating. Still drives every pin (convergence fix).
+    extra_loads:
+      - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+      - {pin: 'dither', type: vdc, value: '0'}
+    export_lay: True
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+        mult_ctrl: [VSS, VDD_max]
+        dither: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+      sup_values:
+        VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8, ff_m40: 1.925}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.6, ff_m40: 1.5}
+        VSS: 0.0
+    tran_options: {errpreset: conservative}

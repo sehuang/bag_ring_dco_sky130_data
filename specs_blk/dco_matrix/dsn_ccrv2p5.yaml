@@ -1,0 +1,112 @@
+dsn_class: bag_ring_dco.design.ccrv2p5_designer.CCRv2p5Designer
+# Isolated ccrv2p5_dsn_* namespace (BLF-confirmed): never a shared/prod lib. Avoids
+# AAA_CCRV2P5*, AAA_ICTL_V2_MATRIX_PATHA, AAAFOO_DCO_FULLCHAR + ccrv2p5_prod_* meas names.
+root_dir: gen_outputs/ccrv2p5_dsn
+impl_lib: ccrv2p5_dsn
+
+dsn_params:
+  # ---- DUT (FIXED coarse array; designer overrides seg/pedestal_w/nbits only) ----
+  matrix_gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_prod.yaml
+  dsn_basename: dsn_ccrv2p5_2026
+
+  # ---- requirement spec (Q2: REFERENCE + resolved SNAPSHOT w/ provenance) ----
+  # Never edit the reqspec; the snapshot below is copied at snapshot_date and the
+  # provenance is echoed into the emitted report. TODO values resolved separately by
+  # sehuang from the locksmith dco_reqspecs path.
+  reqspec:
+    source: TODO_LOCKSMITH_DCO_REQSPECS_PATH   # contract of record; ownership=locksmith
+    snapshot_date: 2026-07-14
+    target: '660'                              # sec660 / sec990 / sec385
+    kt_target_hz: TODO_FROM_REQSPEC
+    binding_corner: TODO_FROM_REQSPEC
+    band_per_corner: {tt_25: [TODO_FMIN, TODO_FMAX], ff_m40: [TODO_FMIN, TODO_FMAX]}
+    range_envelope_per_corner: {tt_25: TODO, ff_m40: TODO}
+    sub_lsb_depth: TODO_FROM_REQSPEC           # locksmith-owned; NOT emitted by this designer
+
+  # ---- coarse per-corner LOCAL step (Q3: prereq INPUT; extracted, actual-variant) ----
+  # LOCAL-at-operating step the fine bridge tiles (coordinator, from #22 scan). Overrides
+  # the CSV reducer, which picks up major-carry jumps the coarse thermometer bridges.
+  coarse_step_override: {tt_25: 12.0e6, ff_m40: 20.0e6}
+  coarse_step_source: reports/ccrv2p5_prod_coarse_scan_pex.csv   # 660 (BLF #22 scan; fallback)
+  coarse_step_reduce: max     # fallback reducer if no override ('median' avail)
+  # 990/385: new PEX ladder scan, scheduled through lodestar
+
+  # ---- gates (sec0 semi-arbitrary; all overridable, defaults = spec) ----
+  dnl_spec: {ratio_max: 2.5, settle_ddf_frac: 0.10, sample_stride: 3, force_codes: [0, 1]}
+  coverage: {margin: 1.2, fine_trim: post_pedestal_effective}
+  power: {ccr_frac_max: 0.25, basis: array_max_coarse_code, actuation: ccr_max, rms: all_subcomponents}
+  pedestal: {frac_binary_width_max: 0.50}
+  # length: N_max from BLF constants (array 305 / buffers 28*stages / lvls 96 / pitch 28).
+  # buffers_mode strict(3-stage)->N_max=4; stage0->6. rung_band stays loose so coverage can
+  # PASS while length FAILS -> the report cleanly separates "tiles OK" from "too long".
+  length: {shared_row: true, buffers_mode: strict}
+  rung_band: [1, 24]          # plausibility sanity band; length gate owns the binding N_max cap
+  kt_rtol: 0.25
+
+  # ---- search ----
+  seg_min: 2
+  seg_max: 16
+  seg_step: 2
+  fcw_width_min: 3
+  fcw_width_max: 8
+  pedestal_min: 1             # pedestal_w sweep (post-pedestal fine-span trade)
+  pedestal_max: 8
+  pedestal_step: 1
+  # mult bank FROZEN this pass: legs [1,1,1,1] + existing always-on base (sec3).
+  # Rung WEIGHTS are UNIFORM/thermometer only this pass (one shared dither master);
+  # NON-uniform weighted rungs = scoped BLF-led follow-on (row/dither plumbing, LVS/RCX-gated).
+
+  # ---- char strategy (path B, sec7) ----
+  n_finalist: 3               # 1-3 finalists get full-matrix post-PEX
+  ratio_cal: {per_corner: true, per_geometry: true, verify_at_final_pex: true}
+
+  sim_envs: [tt_25, ff_m40]   # in-force; flag sehuang if ff_m40 highly problematic
+  debug: True
+
+  # ---- meas block: MIRRORS the proven ccrv2p5 prod trim recipe (mult_ctrl/dither must
+  # be driven or they float + break the always-on mirror; in-range operating code). The
+  # coupled loop's _characterize_fine_trim/_characterize_dnl pass these fields through. ----
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: false
+    plot_res: false
+    serialize: false
+    make_model: false
+    estimate: false
+    meas: ['fine_freq']
+    # DNL gate reuses the harness dead-code masking, LOOSENED: codes 0,1 forced +
+    # diff==1 consecutive gate relaxed so a sparse (stride-3/4) sweep is not all-NaN'd.
+    # MULT0 660-region operating point, CO-LOCATED with the #22 mult0 coarse_step: coarse
+    # ~40 (abs_code ~1296, ~672 MHz). OLD 7244 out of range (max=8*9*32=2304).
+    test_code: 1296
+    test_freq: 672e6
+    total_pts: 1
+    pts_per_coarse: 8
+    max_attempts: 4
+    freq_sim_periods: 400
+    fine_sim_periods: 100
+    extra_loads:            # MULT0: switchable legs OFF; always-on base (mult_ao_m=4) stays on
+      - {pin: 'mult_ctrl<0>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<1>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<2>', type: vdc, value: '0'}
+      - {pin: 'mult_ctrl<3>', type: vdc, value: '0'}
+      - {pin: 'dither', type: vdc, value: '0'}
+    export_lay: True
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+        mult_ctrl: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+      sup_values:
+        VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8, ff_m40: 1.925}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.6, ff_m40: 1.5}
+        VSS: 0.0
+    tran_options: {errpreset: conservative}
