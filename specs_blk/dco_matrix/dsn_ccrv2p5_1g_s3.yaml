@@ -1,0 +1,145 @@
+# S3 (DAG node 2, `bag`) -- coarse geometry + coarse fn_table + PN for the 1 GHz / 5 ps point.
+#
+# Geometry is PINNED to the D2 990 pick (col_m=3, rows=9, seg=10, stages=3 -> cols=9, n_coarse=81);
+# var_constraints collapse the sweep to that single grid point rather than re-searching.
+# signoff: true is load-bearing -- it is what sets extract=True (ring_dco_optimizer.py:215), and
+# without it the emitted fn_table is the [[0.0, 0.0]] placeholder.
+# The per-code sampling is left to the smart lock-point window: signoff_total_pts is deliberately
+# UNSET and nom_freq is supplied, so the signoff self-anchors on each corner's own lock code.
+dsn_class: bag_ring_dco.design.ring_dco_optimizer.RingDCODesigner
+root_dir: gen_outputs/ccrv2p5_1g_s3
+impl_lib: AAA_CCRV2P5_1G_S3_DSN
+
+dsn_params:
+  gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_1g_s3.yaml
+  dsn_basename: dsn_ccrv2p5_1g_s3
+  show_plots: false
+  skip_monotone: true
+  skip_max_f: true
+  skip_min_f: true
+  signoff: true
+  handoff: true
+
+  # Threads the lock frequency into the (B) pre-scan so each corner's window centres on its OWN
+  # lock coarse code -- a fast corner locks several coarse lower than tt.
+  nom_freq: 1.0e+9
+  signoff_prescan_pts: 7
+
+  env_list: [tt_25, ff_m40]
+
+  opt_specs:
+    rtol: 0.05
+    spec_constraints:
+      f_min: [null, null]
+      f_max: [1.15e+9, null]   # sehuang's x1.15 reach envelope on a 1 GHz target
+    var_constraints:          # pin to the D2 990 grid point; no re-search
+      rows: [9, 9]
+      col_m: [3, 3]
+      stages: [3, 3]
+      seg: [10, 10]
+    opt: [rms_jitter, False]
+
+  dsn_fixed_params:
+    c_load: 1e-15
+
+  dsn_swp_params:             # must contain the pinned point; db.hdf5 grid values
+    rows: {start: 2, stop: 30, num: 5}
+    col_m: {start: 1, stop: 4, num: 4}
+    stages: {start: 3, stop: 7, num: 3}
+    seg: {start: 2, stop: 26, num: 4}
+
+  meas_params:
+    debug: False
+    min_code_flag: false
+    plot_df: false
+    plot_res: false
+    serialize: false
+    max_attempts: 4
+    meas: ['freq', 'pnoise']
+    ramp_vdd: true
+    estimate: false
+    ictl_v2: true
+    f_targ: 1.0e+9
+    freq_sim_periods: 400     # an 8-period window mis-reads the top codes as dead
+    total_pts: 0              # non-signoff passes; the signoff sampling is signoff_total_pts
+    pts_per_coarse: 1
+    model_type: 'pchip'
+    return_targ_code: true
+    pn_meas_pts: [19]
+    # signoff_total_pts: INTENTIONALLY UNSET -> smart per-corner lock-point window.
+    #   null -> prescan + per-corner lock band (+/-2 coarse) + rails   [what we want]
+    #   N    -> N uniform coarse points (chords)
+    #   0    -> every code in the 2592-code space, all corners (tapeout-grade, very expensive)
+    # Do NOT hand-author incl_list here: setup_signoff overwrites it with the computed window.
+
+    # mult_ctrl is a free axis and it MOVES THE ANSWER: more legs on -> 1 GHz lands at a lower
+    # coarse code, where the local step differs. Pinned all-ON for maximum reach so 1 GHz is
+    # certainly inside the map. Revisit if the flow settles a different operating mult.
+    extra_loads:
+      - {pin: 'mult_ctrl<0>', type: vdc, value: v_VDD_max}
+      - {pin: 'mult_ctrl<1>', type: vdc, value: v_VDD_max}
+      - {pin: 'mult_ctrl<2>', type: vdc, value: v_VDD_max}
+      - {pin: 'mult_ctrl<3>', type: vdc, value: v_VDD_max}
+
+    sweep_options:
+      type: LOG
+      start: 1e3
+      stop: 1e10
+      num: 100
+    export_lay: True
+
+    # tbm_specs copied from the demonstrated post-PEX ccrv2p5 prod config
+    # (meas_ccrv2p5_prod_trim_maxmult.yaml), extended to both corners.
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_max]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+        mult_ctrl: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+      sup_values:
+        VDD_max: {tt_25: 1.8, ff_m40: 1.8}
+        VDD_min: {tt_25: 1.5, ff_m40: 1.5}
+        VSS: 0.0
+
+    pss_options:
+      harms: 25
+      errpreset: conservative
+      autotstab: yes
+      tstab: 0.0
+      autosteady: 2
+      saveinit: yes
+      ic: node
+      skipdc: yes
+      write: "pss_ns"
+      writefinal: "pss_final"
+      swapfile: "pss_swap"
+      writepss: "pss_result"
+      readpss: "pss_result"
+      checkpss: yes
+      method: gear2only
+      tstabmethod: gear2only
+      relref: alllocal
+      inexactNewton: yes
+      annotate: steps
+      ppv: no
+      cmin: 10e-18
+      gmin: 1e-15
+      oscic: skip
+      useprevic: ns
+      maxperiods: 50
+    pnoise_options:
+      start: 1e3
+      stop: 1e10
+      annotate: steps
+      sweeptype: relative
+      relharmnum: 5
+      maxsideband: 15
+    tran_options:
+      errpreset: conservative
+      skipdc: yes

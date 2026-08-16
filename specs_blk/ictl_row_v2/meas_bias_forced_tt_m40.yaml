@@ -1,0 +1,29 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ictl_row_v2/gen_bias_pathA.yaml
+meas_class: bag_ring_dco.measurement.ictl_bias_sweep.IctlBiasForced
+meas_name: ictl_v2_bias_forced_tt_m40
+meas_rel_dir: meas
+meas_params:
+  fine_fcw_width: 8
+  stages: 3
+  sim_envs: [tt_m40]
+  full_code: 255
+  forced_vbiasn_list: [nat, 0.95, 1.1, 1.3, 1.5, 1.8]
+  vdd_scales: [1.0, 1.1]
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      vbiasn: [VSS, VDD_max]
+    sim_params:
+      c_load: 800e-15
+      t_sim: 200e-9
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: {tt_m40: 1.8}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

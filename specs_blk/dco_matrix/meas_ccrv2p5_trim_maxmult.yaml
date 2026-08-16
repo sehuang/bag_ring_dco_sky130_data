@@ -1,0 +1,45 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv2p5_trim_maxmult
+meas_rel_dir: meas
+meas_params:
+  # In-matrix fine TRIM sweep at the ss_m40 operating rung (coarse idx 6), MAX mult
+  # (all 4 legs ON -> HIGH edge of trim). code = coarse*32 + fine (fine_fcw_width=5).
+  #   192..223 = coarse 6, fine 0..31 (the trim sweep)
+  #   191      = coarse 5, fine 31    (lower pitch neighbor, maxmult)
+  ictl_v2: true
+  incl_list: [191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223]
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: v_VDD_max}
+  meas: ['freq']
+  sim_envs: [ss_m40]
+  freq_sim_periods: 400
+  max_attempts: 4
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ss_m40: 1.8, ff_m40: 1.8}
+      VDD_min: {ss_m40: 1.5, ff_m40: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

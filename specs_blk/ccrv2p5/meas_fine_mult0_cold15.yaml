@@ -1,0 +1,35 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ccrv2p5/gen.yaml
+meas_class: bag_ring_dco.measurement.ictl_row_freq_meas.IctlRowFreqMeas
+meas_name: ccrv2p5_fine_mult0_cold15
+meas_rel_dir: meas
+meas_params:
+  # Must match the DUT gen.yaml (drives the fine-code decode + Stage cap count).
+  fine_fcw_width: 5
+  stages: 3
+  sim_envs: [tt_m40, ff_m40]
+  plot_res: true
+  # mult=0: all enable legs OFF (active-high) -> only the always-on base multiplies.
+  # This is the LOW band; sweeping fcw_fine here gives the base-multiply fine curve.
+  static_pins:
+    mult_ctrl<0>: vss
+    mult_ctrl<1>: vss
+    mult_ctrl<2>: vss
+    mult_ctrl<3>: vss
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]     # driven statically below, but the TB needs its rail map
+    sim_params:
+      c_load: 800e-15      # emulates the coarse rail-driver loading on each Stage net
+      t_sim: 10e-06        # sized for the slow corner (ss_m40) to catch clean periods
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: { tt_m40: 1.5, ff_m40: 1.5 }
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

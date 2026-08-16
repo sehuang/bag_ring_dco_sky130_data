@@ -1,0 +1,49 @@
+# S3 pass A -- LOCATE the 1 GHz coarse code per corner on the EXTRACTED 1 GHz macro.
+#
+# Sparse full-range coarse scan (every 4th coarse, 0..80) at fine-mid, mult_ctrl all-ON. Pass B then
+# sweeps a contiguous >=5-coarse window around whichever code each corner locks nearest 1 GHz.
+# fine-mid (coarse*32+16) rather than fine-0 mirrors the demonstrated 22-pt PEX precedent and keeps
+# the minimum-current code out of the sweep, where a slow corner can fail to oscillate.
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_1g_s3.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv2p5_1g_s3_locate
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  incl_list: [16, 144, 272, 400, 528, 656, 784, 912, 1040, 1168, 1296, 1424, 1552, 1680, 1808,
+              1936, 2064, 2192, 2320, 2448, 2576]
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: v_VDD_max}
+  meas: ['freq']
+  sim_envs: [tt_25, ff_m40]
+  freq_sim_periods: 400
+  skip_dead_min_code: true
+  max_attempts: 4
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_25: 1.8, ff_m40: 1.8}
+      VDD_min: {tt_25: 1.5, ff_m40: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

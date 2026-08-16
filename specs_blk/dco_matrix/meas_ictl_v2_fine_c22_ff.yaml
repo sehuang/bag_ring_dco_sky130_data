@@ -1,0 +1,36 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ictl_v2.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ictl_v2_fine_c22_ff
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  # Fine sweep at coarse=5 (ff's ACTUAL fixed-bias lock code) -> usable_fine(5),
+  # same DUT/frame as gap(5)=119M. Settles R(5)=1.2*gap/usable = 2-bit vs 7-bit.
+  incl_list: [1408, 1409, 1410, 1411, 1412, 1413, 1414, 1415, 1416, 1417, 1418, 1419, 1420, 1421, 1422, 1423, 1424, 1425, 1426, 1427, 1428, 1429, 1430, 1431, 1432, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1451, 1452, 1453, 1454, 1455, 1456, 1457, 1458, 1459, 1460, 1461, 1462, 1463, 1464, 1465, 1466, 1467, 1468, 1469, 1470, 1471]
+  meas: ['freq']
+  sim_envs: [ff_125]
+  freq_sim_periods: 1200
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 8
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 120e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ff_125: 1.8}
+      VDD_min: {ff_125: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

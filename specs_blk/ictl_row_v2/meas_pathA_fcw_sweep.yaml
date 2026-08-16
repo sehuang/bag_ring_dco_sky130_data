@@ -1,0 +1,32 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ictl_row_v2/gen_pathA_sig5.yaml
+meas_class: bag_ring_dco.measurement.ictl_row_freq_meas.IctlRowFreqMeas
+meas_name: pathA_fcw_sweep
+meas_rel_dir: meas
+# Path-A CCRv2 row (AA_ictl_row_v2_pa_sig5): fine_fcw_width=8 (256 codes), sub_lsb_bits=2,
+# stages=3, self-biased, active-high. 3rd curve for the CCRv1/CCRv2/Path-A comparison.
+# Same 800fF coarse load + temp-extreme corners. dither_ictl tied off (vss).
+meas_params:
+  fine_fcw_width: 8
+  stages: 3
+  sim_envs: [ss_m40, tt_25, ff_125]
+  plot_res: true
+  static_pins:
+    dither_ictl: vss
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      dither_ictl: [VSS, VDD_max]
+    sim_params:
+      c_load: 800e-15
+      t_sim: 10e-06
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: {ss_m40: 1.8, tt_25: 1.8, ff_125: 1.8}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

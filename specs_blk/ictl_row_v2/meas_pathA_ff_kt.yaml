@@ -1,0 +1,36 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ictl_row_v2/gen_pathA.yaml
+meas_class: bag_ring_dco.measurement.ictl_row_freq_meas.IctlRowFreqMeas
+meas_name: ictl_row_v2_pathA_ff_kt
+meas_rel_dir: meas
+meas_params:
+  # 8-bit Path-A DAC (fine_fcw_width=8, sub_lsb_bits=2). Standalone row self-oscillates
+  # into c_load Stage caps (emulate coarse-rail loading) -> per-code df = KT (Hz/code).
+  fine_fcw_width: 8
+  stages: 3
+  sim_envs: [ff_125]
+  plot_res: true
+  # Targeted, not all 256: dense sub-LSB/low-carry region (Path-A DNL de-risk) +
+  # mid-scale major carry 127->128 (worst binary-DAC DNL) + quarter/three-quarter
+  # carries + top-of-range for span. Clusters are consecutive so per-code df is valid.
+  codes: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,
+          63,64,65,
+          126,127,128,129,130,
+          191,192,193,
+          253,254,255]
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params:
+      c_load: 800e-15
+      t_sim: 10e-06
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: {ff_125: 1.8}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

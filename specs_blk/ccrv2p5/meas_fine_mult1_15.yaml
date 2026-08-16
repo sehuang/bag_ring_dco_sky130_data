@@ -1,0 +1,34 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ccrv2p5/gen.yaml
+meas_class: bag_ring_dco.measurement.ictl_row_freq_meas.IctlRowFreqMeas
+meas_name: ccrv2p5_fine_mult1_15
+meas_rel_dir: meas
+meas_params:
+  fine_fcw_width: 5
+  stages: 3
+  sim_envs: [ss_m40, tt_25, ff_125]
+  plot_res: true
+  # mult=1: exactly one unary enable leg ON (all legs weight 1, so which one is
+  # irrelevant) -> base + 1. One step above mult0.
+  static_pins:
+    mult_ctrl<0>: vdd
+    mult_ctrl<1>: vss
+    mult_ctrl<2>: vss
+    mult_ctrl<3>: vss
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]     # driven statically below, but the TB needs its rail map
+    sim_params:
+      c_load: 800e-15
+      t_sim: 10e-06
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: { ss_m40: 1.5, tt_25: 1.5, ff_125: 1.5 }
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

@@ -2,7 +2,7 @@
 # gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
 gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_experiment.yaml
 meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
-meas_name: test_ictl2
+meas_name: test_ictl3
 # meas_name: new_meas_test
 # static_info: "data/bag_ring_dco/specs_blk/dco_matrix/dco_matrix_info.yaml"
 # use_netlist: "calibre_run/rcx/AAAFOO_DCOEXPERIMENT2/AnalogDCOMacro/svdb/AnalogDCOMacro.sp"
@@ -19,14 +19,15 @@ meas_params:
   behav_model_path: "/tools/C/sehuang/sky130/current/views/behavioral"
   table_model_path: "/tools/C/sehuang/sky130/current/views/h5"
   estimate: True
+  # sim_envs: [tt_25]
   sim_envs: [tt_25]
   meas: ['freq']
   ramp_vdd: true
   pn_meas_pts: [719]
   # fundamental: 6.5e9 #568e6
-  f_targ: 3e8
+  f_targ: 2e8
   total_pts: 0
-  pts_per_coarse: 5
+  pts_per_coarse: 8
   pnoise: True
   model_type: 'poly3'
   signoff_options:
@@ -77,7 +78,7 @@ meas_params:
     relref: alllocal
     inexactNewton: yes
     annotate: steps
-    ppv: yes
+    ppv: no
     cmin: 5e-18
     gmin: 1e-15
     oscic: skip
@@ -96,6 +97,7 @@ meas_params:
     stop: 1e10
     # noisetype: sampled
     annotate: steps
+    readpss: "pss_result"
     # measurement:
     #   - trig_p: 'Stage_0'
     #     trig_n: '0'

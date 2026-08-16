@@ -21,6 +21,7 @@ meas_params:
   ramp_vdd: true
   pn_meas_pts: [719]
   # fundamental: 6.5e9 #568e6
+  targ_code: !!null
   f_targ: 3e8
   total_pts: 5
   pnoise: True

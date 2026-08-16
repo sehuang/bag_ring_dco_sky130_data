@@ -1,23 +1,24 @@
 dsn_class: bag_ring_dco.design.ring_dco_optimizer.RingDCODesigner
-root_dir: gen_outputs/sch_dco
+root_dir: gen_outputs/dco_final3
 impl_lib: AAAFOO_TEST_DCOCELLOPT
 
 dsn_params:
   gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
-  dsn_basename: dsn_dco_2025
+  dsn_basename: dsn_dco_2026
   show_plots: false
   skip_monotone: true
   skip_max_f: true
   skip_min_f: true
-  signoff: false
+  signoff: true
+  handoff: true
 
   opt_specs:
     rtol: 0.05
     spec_constraints:
       # f_min: [1e5, 1e8]
-      targ_kt: [null, -4e-12]
+      # targ_kt: [null, -4e-12]
       f_min: [null, null]
-      f_max: [null, null]
+      f_max: [1.1e9, null]
       # targ_df: [null, 6e8]
       # f_max: [5e8, null]
       # i_max: [null, 1.0]
@@ -32,14 +33,21 @@ dsn_params:
     c_load: 1e-15
 
   dsn_swp_params:
-    rows: {start: 2, stop: 100, num: 5}
-    col_m: {start: 1, stop: 3, num: 3}
-    stages: {start: 3, stop: 13, num: 6}
-    seg: {start: 2, stop: 10, num: 5}
+    rows: {start: 2, stop: 30, num: 5}
+    col_m: {start: 1, stop: 4, num: 4}
+    stages: {start: 3, stop: 7, num: 3}
+    seg: {start: 2, stop: 26, num: 4}
+
+  # ictl_dsn_swp_params:
+  #   fine_fcw_width: {start: 5, stop: 8, num: 4}
+  #   src_m: {start: 1, stop: 2, num: 3}
+    # stages: {start: 3, stop: 9, num: 2}
+    # seg_mir: {start: 2, stop: 10, num: 2}
+    # seg_inv: {start: 2, stop: 10, num: 2}
 
   # env_list: [ff_125, ss_m40]
-  env_list: [ff_125]
-  # env_list: [tt_25]
+  # env_list: [ff_125]
+  env_list: [tt_25]
 
   meas_params:
     debug: False
@@ -51,13 +59,16 @@ dsn_params:
     serialize: true
     # sim_envs: [ff_125, ss_m40]
     # sim_envs: [tt_25]
+    max_attempts: 3
     meas: ['freq', 'pnoise']
     ramp_vdd: true
     estimate: true
     pn_meas_pts: [19]
-    f_targ: 8e8 #568e6
-    total_pts: 6
+    f_targ: 2e9 #568e6
+    total_pts: 2
+    pts_per_coarse: 1
     model_type: 'pchip'
+    return_targ_code: true
     signoff_options:
       coverage: 0.5
       total_points: 50
@@ -70,16 +81,17 @@ dsn_params:
     tbm_specs:
       pwr_domain:
         Stage: [VSS, VDD_max]
-        VDD: [VSS, VDD_max]
+        VDD: [VSS, VDD_min]
         VDDH: [VSS, VDD_max]
         Vinit: [VSS, VDD]
         columnSelect: [VSS, VDD_max]
         rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
       sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
-        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-09, t_init: 1e-12}
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 100e-09, t_init: 1e-12}
       sup_values:
         VDD_max: {ff_125: 1.925, ss_m40: 1.765, tt_25: 1.8}
-        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.5}
+        VDD_min: {ff_125: 1.5, ss_m40: 1.4, tt_25: 1.65}
         VSS: 0.0
     pss_options:
       # save: selected

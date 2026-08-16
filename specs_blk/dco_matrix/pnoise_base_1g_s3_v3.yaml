@@ -1,0 +1,127 @@
+# V3 -- supersedes v2. TWO functional changes vs v2:
+#   (a) pnoise_options.start 1e0 -> 1e3. The 1 Hz capture REACHED 1 Hz but 16/70 points came back
+#       with L > 0 dBc/Hz -- sideband noise exceeding the carrier, i.e. the small-angle premise
+#       that DEFINES phase noise had failed -- and rms_jitter integrated to 83.8 ns = 84 carrier
+#       periods (a free-running oscillator's phase random walk, which genuinely diverges at DC).
+#       1 kHz is the Welch analysis-band floor and measures -28.7 dBc/Hz: comfortably valid.
+#   (b) sweep_options.num 70 -> 100. Moving the floor re-spaces the whole log sweep; at 70 points
+#       the 4.5-12 MHz plateau held only 4 points, BELOW the >=5 minimum the sigma_Tv0 window
+#       procedure requires. 100 points over 5.70 decades restores ~17.5/decade (~7 in-window).
+# NOTE: a synthesized region below the floor is UNAVOIDABLE -- the model's lowest bin is 16.67 Hz
+#   and the lowest physically valid measured offset is ~104 Hz. That residual belongs to the
+#   verify.py extrapolation clamp, not to any capture.
+# (v2 header retained below for provenance)
+# V2 DELTA vs pnoise_base_1g_s3.yaml -- exactly ONE functional change:
+#   pnoise_options.start 1e4 -> 1 Hz (supersedes the 1 kHz plan). The 10 kHz floor (inherited unquestioned from the stock
+#   base) left the analysis band's bottom decade EXTRAPOLATED: IFFTJitterModel continues the
+#   first segment's -28.4 dB/dec flicker slope below the measured support, synthesizing noise up
+#   to +28 dB over a physical model. 1 kHz is the Welch analysis-band floor, so this replaces
+#   invention with data exactly where the J integral reads. Below 1 kHz remains UNMEASURED and
+#   any synthesis there is a model artifact (ledgered: verify.py extrapolates unbounded).
+#   DUT is the REALIZED fcw=6 part (supersedes the fcw=5 plan): the band fix and the H4
+#   fcw=5-vs-6 provenance fix ride in ONE leg, so arm B grades an fcw=6 design against an
+#   fcw=6 spectrum and the +/-500 fs criterion's exposure is eliminated by construction.
+# pnoise meas base v2 for the 1 GHz / 5 ps mini campaign (pass to pn_lowf_anchor --pn-base).
+#
+# Derived from bag3-keyway/bases/pnoise_base.yaml. Deltas, all for the same reason the fine_char
+# base needed one -- the stock base would capture PN at a DIFFERENT operating point than the
+# pass-A/B sweeps, and PN is the quantity a wrong operating point corrupts most silently:
+#   * mult_ctrl driven ALL-ON (stock base drives it nowhere) -- our operating point, and a
+#     REQUIRED frame field because it moves the lock code and the local step;
+#   * f_targ 1.0e+9 (stock 2e8). run_pnoise_realized overrides f_targ from op_freq anyway, so this
+#     is belt-and-braces, not the load-bearing setting;
+#   * freq_sim_periods 400 -- a short frequency window mis-reads fast codes as dead;
+#   * sim_envs tt_25 only (ff_m40 / ss_100 excluded per sehuang's mini-campaign ruling 2026-08-12);
+#   * pn_meas_pts DROPPED: it is read at ring_dco_meas.py:167 and never used (dead knob), and the
+#     stock value [719] is meaningless against an at-lock incl_list of 5 codes.
+# Everything else (pss_options, pnoise_options, sweep_options, tran_options) is verbatim from the
+# stock base.
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_1g_s3.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: keyway_pn_1g_s3
+
+meas_params:
+  debug: False
+  min_code_flag: false
+  plot_df: false
+  plot_res: false
+  serialize: True
+  make_model: False
+  estimate: False
+  ictl_v2: true
+  sim_envs: [tt_25]
+  meas: ['freq', 'pnoise']
+  ramp_vdd: true
+  f_targ: 1.0e+9
+  freq_sim_periods: 400
+  skip_dead_min_code: true
+  total_pts: 8
+  pts_per_coarse: 8
+  pnoise: True
+  model_type: 'poly3'
+  sweep_options:
+    type: LOG
+    start: 1e3
+    stop: 1e10
+    num: 100
+  export_lay: True
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: v_VDD_max}
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_25: 1.8}
+      VDD_min: {tt_25: 1.5}
+      VSS: 0.0
+  pss_options:
+    harms: 25
+    errpreset: conservative
+    autotstab: yes
+    autosteady: 2
+    saveinit: yes
+    ic: node
+    skipdc: yes
+    write: "pss_ns"
+    writefinal: "pss_final"
+    swapfile: "pss_swap"
+    writepss: "pss_result"
+    readpss: "pss_result"
+    checkpss: yes
+    method: gear2only
+    tstabmethod: gear2only
+    relref: alllocal
+    inexactNewton: yes
+    annotate: steps
+    ppv: no
+    cmin: 5e-18
+    gmin: 1e-15
+    oscic: skip
+    useprevic: ns
+    maxperiods: 50
+  pnoise_options:
+    start: 1e3
+    stop: 1e10
+    annotate: steps
+    readpss: "pss_result"
+    sweeptype: relative
+    relharmnum: 5
+    maxsideband: 15
+  tran_options:
+    readic: "ic.txt"
+    errpreset: conservative
+    skipdc: yes
+    noisefmax: 8e8
+    noiseseed: 1

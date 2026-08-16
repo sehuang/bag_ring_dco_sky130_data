@@ -73,9 +73,9 @@ params:
                   width: 84
                   threshold: standard
                   bot_wires:
-                    data: [ 'sup', 'sig<0:11>' ]
+                    data: [ 'sup', 'sig<0:3>' ]
                     shared: [ 'sup' ]
-                  top_wires: [ 'sig<0:11>' ]
+                  top_wires: [ 'sig<0:9>' ]
                   flip: True
                 - mos_type: pch
                   width: 110

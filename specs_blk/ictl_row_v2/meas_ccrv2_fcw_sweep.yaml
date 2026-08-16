@@ -1,0 +1,34 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ictl_row_v2/gen.yaml
+meas_class: bag_ring_dco.measurement.ictl_row_freq_meas.IctlRowFreqMeas
+meas_name: ccrv2_fcw_sweep
+meas_rel_dir: meas
+# Reproduces simple_tb4/ccrv2_tb ADE-XL: DUT AA_ictl_row_v2 (AAA_ICTL_ROW_V2),
+# FCW=Linear:0:1:31 -> fcw_fine<4:0>, tran, corners SS/SS_m40/Nominal.
+# ASSUMPTIONS to confirm from the netlist (flagged in chat):
+#   - dither_ictl tied OFF (vss, confirmed either rail ok); VDD=1.8; Stage<2:0> ~unloaded (TB floats them).
+#   - temperature-extreme corners only (drop bare 25C process corners per request).
+meas_params:
+  fine_fcw_width: 5
+  stages: 3
+  sim_envs: [ss_m40, tt_25, ff_125]
+  plot_res: true
+  static_pins:
+    dither_ictl: vss
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      dither_ictl: [VSS, VDD_max]
+    sim_params:
+      c_load: 800e-15        # emulate the coarse rail-driver load on each Stage net (realistic in-DCO freq)
+      t_sim: 10e-06          # sized for the slow corner (ss_m40 ~sub-MHz w/ 800fF) to complete clean periods
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: {ss_m40: 1.8, tt_25: 1.8, ff_125: 1.8}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

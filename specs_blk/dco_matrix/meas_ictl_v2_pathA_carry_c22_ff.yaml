@@ -1,0 +1,56 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ictl_v2_pathA.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ictl_v2_pathA_carry_c22_ff
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  # HIGH-PRECISION carry re-run (bag-ring-dco 2026-07-10): clear the binary major-carry missing-code
+  # points by SIGN. c22, bridge OFF. DENSE CONSECUTIVE clusters straddling each bit-boundary carry:
+  #   30-34 (bit5), 62-66 (bit6), 126-130 (bit7/MSB = THE open one), 190-194 (bit6+7).
+  # freq_sim_periods 1200->8000 (~10.6us window @ ~754 MHz = single-shot, no adaptive doubling for
+  # these fast operating-band codes) => within-cluster t_sim is CONSTANT and the ~1.3 kHz floor
+  # resolves the ~6-13 kHz per-LSB steps. Verdict = f(K+1)-f(K) by SIGN to <=2 kHz (healthy carry ~+13
+  # kHz ~10sigma positive; a true missing code shows negative). 0-16 already resolved (DNL sub-LSB MET).
+  incl_list: [5662, 5663, 5664, 5665, 5666,
+              5694, 5695, 5696, 5697, 5698,
+              5758, 5759, 5760, 5761, 5762,
+              5822, 5823, 5824, 5825, 5826]
+  meas: ['freq']
+  sim_envs: [ff_125]
+  freq_sim_periods: 8000
+  skip_dead_min_code: true
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 8
+  extra_loads:
+    - {pin: 'fine_shift<0>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<1>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<2>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<3>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<4>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<5>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<6>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<7>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<8>', type: vdc, value: '0'}
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      fine_shift: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 120e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ff_125: 1.8}
+      VDD_min: {ff_125: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

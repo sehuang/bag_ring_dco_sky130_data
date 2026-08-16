@@ -80,16 +80,16 @@ params:
                   width: 84
                   threshold: standard
                   bot_wires:
-                    data: [ 'sup', 'sig<0:5>' ]
+                    data: [ 'sup', 'sig<0:1>' ]
                     shared: [ 'sup' ]
-                  top_wires: [ 'sig<0:9>' ]
+                  top_wires: [ 'sig<0:7>' ]
                   flip: True
                 - mos_type: pch
                   width: 110
                   threshold: standard
-                  bot_wires: [ 'sig<0:5>' ]
+                  bot_wires: [ 'sig' ]
                   top_wires:
-                    data: [ 'sig<0:11>', 'sup' ]
+                    data: [ 'sig<0:1>', 'sup' ]
                     shared: [ 'sup' ]
           abut_list: []
 

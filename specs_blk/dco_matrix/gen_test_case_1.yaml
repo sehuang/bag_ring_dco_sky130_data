@@ -1,0 +1,202 @@
+dut_class: xbase.layout.mos.top.GenericWrapper
+exact_cell_names: [AnalogDCOMacro]
+impl_cell: AnalogDCOMacro
+impl_lib: AAAFOO_TEST_CASE_1
+lay_class: bag.layout.util.IPMarginTemplate
+layout_type: GDS
+lef_config:
+  detail_layers: [3, 4, 5]
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+name_prefix: sky130
+name_suffix: ''
+root_dir: gen_outputs/locksmith_test/case_1
+
+tr_widths: &tr_widths
+  sup: {1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 4}
+  sig: {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4}
+  fine_fcw: {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4}
+tr_spaces: &tr_spaces
+  !!python/tuple [sup, '']: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}
+  !!python/tuple [sig, '']: {1: 1, 2: 0, 3: 1, 4: 0, 5: 0, 6: 0}
+  !!python/tuple [fine_fcw, '']: {1: 1, 2: 0, 3: 1, 4: 0, 5: 0, 6: 0}
+
+
+params:
+  cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
+  draw_taps: False
+  params:
+    rows: 8
+    cols: 9
+    stages: &STAGES 3
+    seg: 10
+    wn: 84
+    wp: 110
+    show_pins: true
+    mid_stage_pins: false
+    dummy_ring: true
+    group_parity: False
+    buffered: true
+    stages_to_buffer: [0]
+    buff_size: 16
+    pin_layer: 3  # Must be a horizontal layer!
+    debug: false
+    lvl_shifted: true
+
+    ictl_params:
+      fine_fcw_width: 8
+      stages: *STAGES
+      src_m: 1
+      show_bias_pins: False
+      unit_cell_params:
+        wp: 110
+        wn: 84
+        seg_mn_mir: 8
+        seg_mp_mir: 8
+        seg_inv: 8
+        vertical_sup: True
+
+    decap_params:
+      max_seg: 128
+      min_seg: 1
+
+    buff_params:
+      show_pins: false
+      seg_list: [2,2]
+      export_pins: False # Figure out a way to use this later
+
+    lvl_shift_params:
+      lv_params:
+        seg_dict:
+          pu: 2
+          pd: 4
+          rst: 2
+          prst: 2
+        buf_seg_list: [16, 64]
+        is_guarded: False
+        has_rst: False
+        in_upper: True
+        stack_p: 1
+        dual_output: False
+        correct: True
+
+      in_buf_params:
+        seg_list: [2, 4]
+
+    pinfo:
+      tile_specs:
+        abut_list: []
+        arr_info:
+          lch: 30
+          ridx_n: 0
+          ridx_p: -1
+          top_layer: 4
+          tr_spaces: {}
+          tr_widths: *tr_widths
+            # sig: {0: 1, 1: 1, 2: 1}
+            # sup: {1: 2, 2: 2}
+        place_info:
+          ptap_tile:
+              priority: 1
+              bot_mirror: False
+              top_mirror: False
+              row_specs:
+                - mos_type: ptap
+                  width: 110
+                  threshold: standard
+                  bot_wires: []
+                  top_wires:
+                    data: ['sup']
+                    align: CENTER_COMPACT
+          ntap_tile:
+              priority: 1
+              bot_mirror: False
+              top_mirror: False
+              row_specs:
+                - mos_type: ntap
+                  width: 84
+                  threshold: standard
+                  bot_wires: []
+                  top_wires:
+                    data: ['sup']
+                    align: CENTER_COMPACT
+          unit_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: true
+          buff_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: true
+          cell_tile:
+            bot_mirror: true
+            top_mirror: true
+            priority: 1
+            row_specs:
+              - mos_type: nch
+                width: 84
+                threshold: standard
+                bot_wires:
+                  data: ['sig<0:1>']
+                top_wires: ['sig<0:2>']
+                flip: True
+              - mos_type: pch
+                width: 110
+                threshold: standard
+                bot_wires: ['sig<0:2>']
+                top_wires:
+                  data: ['sig<0:1>']
+          ictl_tile:
+            priority: 2
+            bot_mirror: False
+            top_mirror: False
+            row_specs:
+              - mos_type: nch
+                width: 84
+                threshold: standard
+                bot_wires:
+                  data: [ 'sup', 'sig<0:2>' ]
+                  shared: [ 'sup' ]
+                top_wires: [ 'sig<0:2>' ]
+                flip: True
+              - mos_type: pch
+                width: 110
+                threshold: standard
+                bot_wires: [ 'sig<0:17>' ]
+                top_wires:
+                  data: [ 'sig<0:2>', 'sup' ]
+                  shared: [ 'sup' ]
+            tr_widths: *tr_widths
+            tr_spaces: *tr_spaces

@@ -1,0 +1,37 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ictl_v2.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ictl_v2_ffm40lock_rcx
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  # Fastest-ff worst-case: find the 660 lock coarse at ff_m40 (cold/fast -> lowest
+  # coarse -> highest KT). fine=0, coarse {10,13,16,19,22,25}. If 660 lands >=c15,
+  # the no-lever dissolution HOLDS; if c5-8, regulation partially returns.
+  incl_list: [640, 832, 1024, 1216, 1408, 1600]
+  meas: ['freq']
+  sim_envs: [ff_m40]
+  freq_sim_periods: 800
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 100e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ff_m40: 1.8}
+      VDD_min: {ff_m40: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

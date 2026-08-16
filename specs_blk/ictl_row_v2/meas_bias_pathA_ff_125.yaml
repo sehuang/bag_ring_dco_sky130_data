@@ -1,0 +1,26 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/ictl_row_v2/gen_bias_pathA.yaml
+meas_class: bag_ring_dco.measurement.ictl_bias_sweep.IctlBiasSweep
+meas_name: ictl_v2_bias_pathA_ff_125
+meas_rel_dir: meas
+meas_params:
+  fine_fcw_width: 8
+  stages: 3
+  sim_envs: [ff_125]
+  codes: [0, 16, 64, 128, 192, 240, 255]
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params:
+      c_load: 800e-15
+      t_sim: 200e-9
+      t_rf: 1e-12
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-9
+    sup_values:
+      VDD_max: {ff_125: 1.8}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

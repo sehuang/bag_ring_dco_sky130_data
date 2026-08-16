@@ -1,0 +1,199 @@
+# Phase-1 STEP 0 null-diff regression (campaign #49, lodestar grant 2026-08-13T10-55-58Z).
+# Byte-copy of the macro-of-record's resolved gen spec
+#   (gen_outputs/keyway/star_5ps_r2_pn_v3/_keyway_finepn_gen.yaml)
+# with exactly three deltas: dedicated impl_lib (one-top-cell rule), a fresh root_dir, and an
+# EXPLICIT dither_ictl:false. The last is the point of the run -- it is b2wt-only, so if the
+# build resolves bag_ring_dco to any other tree the key is silently dropped (cache.py
+# populate_params) and the test is vacuous. Assert the tree before trusting the result.
+dut_class: xbase.layout.mos.top.GenericWrapper
+exact_cell_names: [DCOMatrixCcrv2p5_1G]
+impl_cell: DCOMatrixCcrv2p5_1G
+impl_lib: AAA_DCO_1G_NULLDIFF_MAIN
+lay_class: bag.layout.util.IPMarginTemplate
+layout_type: GDS
+lef_config:
+  detail_layers: [3, 4, 5]
+model_supply_wrap_mode: TOP
+model_type: VERILOG
+name_prefix: sky130
+name_suffix: ''
+params:
+  cls_name: bag_ring_dco.layout.dco_matrix.DCOMatrix
+  draw_taps: false
+  params:
+    buff_params:
+      export_pins: false
+      seg_list: [2, 2]
+      show_pins: false
+    buff_size: 16
+    buffered: true
+    ccrv2p5: true
+    dither_ictl: false
+    cols: 9
+    debug: false
+    decap_params: {max_seg: 128, min_seg: 1}
+    dummy_ring: true
+    group_parity: false
+    ictl_params:
+      fine_fcw_width: 6
+      inv_params: {seg: 2, w_n: 84, w_p: 110}
+      mult_ao_m: 4
+      mult_ao_w: 110
+      mult_leg_weights: [1, 1, 1, 1]
+      pedestal_w: 4
+      seg_n_cpy: 1
+      seg_n_mult: 1
+      seg_p_cpy: 1
+      seg_p_src: 2
+      show_bias_pins: false
+      unit_cell_params: {seg_inv: 5, seg_mn_mir: 5, seg_mp_mir: 5, vertical_sup: true,
+        wn: 84, wp: 110}
+    lvl_shift_params:
+      in_buf_params:
+        seg_list: [2, 4]
+      lv_params:
+        buf_seg_list: [16, 64]
+        correct: true
+        dual_output: false
+        has_rst: false
+        in_upper: true
+        is_guarded: false
+        seg_dict: {pd: 4, prst: 2, pu: 2, rst: 2}
+        stack_p: 1
+    lvl_shifted: true
+    mid_stage_pins: false
+    pin_layer: 3
+    pinfo:
+      tile_specs:
+        abut_list: []
+        arr_info:
+          lch: 30
+          ridx_n: 0
+          ridx_p: -1
+          top_layer: 4
+          tr_spaces: {}
+          tr_widths: &id001
+            fine_fcw: {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4}
+            sig: {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4}
+            sup: {1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 4}
+        place_info:
+          buff_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: true
+          cell_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: ['sig<0:1>']
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:2>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:1>']
+              width: 110
+            top_mirror: true
+          ictl_tile:
+            bot_mirror: false
+            priority: 2
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: false
+            tr_spaces: &id002
+              ? !!python/tuple [fine_fcw, '']
+              : {1: 1, 2: 0, 3: 1, 4: 0, 5: 0, 6: 0}
+              ? !!python/tuple [sig, '']
+              : {1: 1, 2: 0, 3: 1, 4: 0, 5: 0, 6: 0}
+              ? !!python/tuple [sup, '']
+              : {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1}
+            tr_widths: *id001
+          ntap_tile:
+            bot_mirror: false
+            priority: 1
+            row_specs:
+            - bot_wires: []
+              mos_type: ntap
+              threshold: standard
+              top_wires:
+                align: CENTER_COMPACT
+                data: [sup]
+              width: 84
+            top_mirror: false
+          ptap_tile:
+            bot_mirror: false
+            priority: 1
+            row_specs:
+            - bot_wires: []
+              mos_type: ptap
+              threshold: standard
+              top_wires:
+                align: CENTER_COMPACT
+                data: [sup]
+              width: 110
+            top_mirror: false
+          unit_tile:
+            bot_mirror: true
+            priority: 1
+            row_specs:
+            - bot_wires:
+                data: [sup, 'sig<0:2>']
+                shared: [sup]
+              flip: true
+              mos_type: nch
+              threshold: standard
+              top_wires: ['sig<0:2>']
+              width: 84
+            - bot_wires: ['sig<0:1>']
+              mos_type: pch
+              threshold: standard
+              top_wires:
+                data: ['sig<0:2>', sup]
+                shared: [sup]
+              width: 110
+            top_mirror: true
+    rows: 9
+    seg: 10
+    show_pins: true
+    stages: 3
+    stages_to_buffer: [0]
+    wn: 84
+    wp: 110
+root_dir: gen_outputs/keyway/star_5ps_r2_nulldiff_main
+tr_spaces: *id002
+tr_widths: *id001

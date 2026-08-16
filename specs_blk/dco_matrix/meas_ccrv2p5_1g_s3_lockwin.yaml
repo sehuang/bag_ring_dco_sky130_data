@@ -1,0 +1,52 @@
+# S3 pass B -- CONTIGUOUS lock window at FINE-0 on the EXTRACTED 1 GHz macro, tt_25 ONLY.
+#
+# 9 contiguous coarse codes 63..71 => 8 adjacent-coarse gaps, well past the >=3 the S4 instrument
+# needs inside the lock run. Centred on the tt lock: pass A (fine-mid) put 1 GHz at coarse ~67.2;
+# fine-0 sits ~half a coarse step slower, so the fine-0 lock lands near ~67.7 -- inside the window
+# with margin on both sides.
+# FINE-0 (code = coarse*32) matches the smart-window emission convention (k * 2^fine_fcw_width);
+# pass A deliberately used fine-mid instead, so the two sweeps are NOT interchangeable.
+# ff_m40 / ss_100 excluded per sehuang's mini-campaign ruling 2026-08-12 (tt_25 is the only corner
+# of record here).
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5_1g_s3.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv2p5_1g_s3_lockwin
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  incl_list: [2016, 2048, 2080, 2112, 2144, 2176, 2208, 2240, 2272]
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: v_VDD_max}
+  meas: ['freq']
+  sim_envs: [tt_25]
+  freq_sim_periods: 400
+  skip_dead_min_code: true
+  max_attempts: 4
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_25: 1.8}
+      VDD_min: {tt_25: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

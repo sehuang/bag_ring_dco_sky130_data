@@ -1,0 +1,35 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv1_seg4.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv1_seg4_660find
+meas_rel_dir: meas
+meas_params:
+  # CCRv1 (CurrentControlledRow, 8-bit) — find the 660M tt code. NO ictl_v2 (this is CCRv1).
+  # 8-bit fine: code = coarse*256 + fine. Coarse sweep at fine=128, tt, RCX (-x).
+  incl_list: [7808, 8576, 9344, 10112, 10880]
+  meas: ['freq']
+  sim_envs: [tt_25]
+  freq_sim_periods: 800
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 100e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_25: 1.8}
+      VDD_min: {tt_25: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

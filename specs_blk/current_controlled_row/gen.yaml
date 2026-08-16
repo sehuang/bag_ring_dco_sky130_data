@@ -25,6 +25,7 @@ params:
       stages: 5
       src_m: 2
       show_bias_pins: False
+      pin_layer: 3
       unit_cell_params:
         wp: 110
         wn: 84
@@ -75,7 +76,7 @@ params:
                 - mos_type: pch
                   width: 110
                   threshold: standard
-                  bot_wires: [ 'sig<0:4>' ]
+                  bot_wires: [ 'sig<0:13>' ]
                   top_wires:
                     data: [ 'sig<0:2>', 'sup' ]
                     shared: [ 'sup' ]

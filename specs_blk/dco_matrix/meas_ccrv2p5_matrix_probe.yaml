@@ -1,0 +1,49 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ccrv2p5.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ccrv2p5_matrix_probe
+meas_rel_dir: meas
+meas_params:
+  # Artifact probe on the 4x3 (12-slot) ccrv2p5 test matrix (DCOMatrixCCRv2p5).
+  # Does the coarse baseline current keep the ring ALIVE at ss_m40/1.5V where the
+  # isolated row is dead? code = coarse_idx*2^5 + fine (fine_fcw_width=5).
+  #   368 = coarse 11 (row=3,col=2 -> ALL rows/cols selected, MAX coarse) + fine 16
+  #   208 = coarse  6 (row=2,col=0, MID coarse)                          + fine 16
+  # ictl_v2:true selects the ACTIVE-HIGH binary fine decode (ccrv2p5's fine DAC is an
+  # NMOS DAC, switch on when fcw_fine HIGH -- same polarity as ictl_v2, not CCR PMOS).
+  ictl_v2: true
+  incl_list: [368, 208]
+  # mult_ctrl<0:3> = all 4 legs ON (active-high enable via per-leg inverter).
+  extra_loads:
+    - {pin: 'mult_ctrl<0>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<1>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<2>', type: vdc, value: v_VDD_max}
+    - {pin: 'mult_ctrl<3>', type: vdc, value: v_VDD_max}
+  meas: ['freq']
+  sim_envs: [ss_m40, ff_m40]
+  freq_sim_periods: 400
+  max_attempts: 3
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 1
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      mult_ctrl: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ss_m40: 1.8, ff_m40: 1.8}
+      VDD_min: {ss_m40: 1.5, ff_m40: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

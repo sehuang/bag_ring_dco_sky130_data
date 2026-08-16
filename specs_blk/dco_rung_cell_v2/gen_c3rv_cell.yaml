@@ -23,6 +23,7 @@ params:
       w_n: 84
       tinv_seg: 1
       inv_seg: 1
+      dr_stack: 2
 
       pinfo:
         tiles:
@@ -60,12 +61,12 @@ params:
                   threshold: standard
                   bot_wires:
                     data: [ 'sig<0:1>' ]     # DS: outn(0) enb_n(1)
-                  top_wires: [ 'sig<0:1>' ]  # GATE: en(0) in(1)
+                  top_wires: [ 'sig<0:3>' ]  # GATE: en(0) in(1)
                   flip: True
                 - mos_type: pch
                   width: 110
                   threshold: standard
-                  bot_wires: [ 'sig<0:2>' ]  # GATE: en(0) in(1) enb(2, wire_idx=-1)
+                  bot_wires: [ 'sig<0:3>' ]  # GATE: en(0) in(1) enb(2, wire_idx=-1)
                   top_wires:
                     data: [ 'sig<0:1>' ]     # DS: outp(0) enb_p(1)
           abut_list: []

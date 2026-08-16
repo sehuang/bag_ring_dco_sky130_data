@@ -1,0 +1,36 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ictl_v2.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ictl_v2_ktcurve_ff
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  # KT-curve money plot: usable-band LSB vs coarse. coarse{8,17,20,22,44} x fine{8,36,63}
+  # -> usable-band avg LSB = (f63-f8)/55 per coarse. (c5,c12 full sweeps separate.)
+  incl_list: [520, 548, 575, 1096, 1124, 1151, 1288, 1316, 1343, 1416, 1444, 1471, 2824, 2852, 2879]
+  meas: ['freq']
+  sim_envs: [ff_125]
+  freq_sim_periods: 1500
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 8
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 120e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ff_125: 1.8}
+      VDD_min: {ff_125: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

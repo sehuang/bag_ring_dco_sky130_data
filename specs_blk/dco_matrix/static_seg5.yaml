@@ -1,0 +1,39 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_seg5.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ictl_v2_s5_static
+meas_rel_dir: meas
+meas_params:
+  # Drive the ICtlRowV2 fcw_fine bits active-high (its NMOS DAC), not dec2binlow.
+  ictl_v2: true
+  # Fixed coarse = middle row code (row_val 4 of 8) + all columns active
+  # (coarse index 44), fine swept 0..63 -> full codes 44*64 + 0..63.
+  incl_list: [2816, 2832, 2848, 2864, 2879]
+  meas: ['freq']
+  sim_envs: [tt_25]
+  # Fine LSB (~100s kHz) is ~2e-4 of the ~672 MHz coarse operating point, so the
+  # per-code frequency needs a long window (many periods) to resolve it.
+  freq_sim_periods: 150
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 8
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 200e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {tt_25: 1.8}
+      VDD_min: {tt_25: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

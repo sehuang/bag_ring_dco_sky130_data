@@ -1,0 +1,40 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_seg6.yaml
+meas_class: bag_ring_dco.measurement.matrix_toggle_meas.MatrixToggleMeas
+meas_name: ictl_v2_s6_toggle
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  rows: 8
+  cols: 9
+  stages: 3
+  fine_fcw_width: 6
+  # coarse index 44 (mid row + all cols), base fine 30 (bit0 low); pulse bit0 (LSB, weight 1).
+  base_code: 2846
+  toggle_bit: 0
+  lvl_shifted: true
+  sim_envs: [tt_25]
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+    sim_params:
+      c_load: 2e-14
+      t_sim: 400e-9
+      t_rf: 1e-12
+      # standard digital-tran params DigitalTranTB expects (pulse delay/reset etc.)
+      t_d: 3e-11
+      t_d_div: 5e-11
+      t_per: 8e-11
+      t_rst: 1e-11
+      t_rst_rf: 0.0
+      t_init: 1e-12
+    sup_values:
+      VDD_max: {tt_25: 1.8}
+      VDD_min: {tt_25: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

@@ -1,0 +1,54 @@
+gen_specs_file: data/bag_ring_dco/specs_blk/dco_matrix/gen_ictl_v2_pathA.yaml
+meas_class: bag_ring_dco.measurement.ring_dco_meas.RingDCOMeas
+meas_name: ictl_v2_pathA_perbit_c22_ff
+meas_rel_dir: meas
+meas_params:
+  ictl_v2: true
+  # Per-bit weight char (bag_ring_dco design-record, NON-gating): localize the real -1.76-LSB MSB
+  # missing code (127->128). Single-bit fine codes 0,1,2,4,8,16,32,64,128 at c22, constant-t_sim so
+  # each leg's weight wi = f(2^i)-f(0) is precise. Missing-code condition f(128)<f(127) == w7 <
+  # sum(w0..w6); the per-bit table says definitively whether bit7 is LIGHT or bits2-6 are HEAVY (the
+  # actual refinement target for a future spin). 5631 = coarse21/fine255 THROWAWAY anchor below
+  # fine0: min_code runs first at 120ns coarse + is popped, so the anchor must sit below the cluster
+  # else fine0 (the reference leg) would run at 120ns garbage. Ignore 5631's freq.
+  freq_fixed_tsim: 10.6e-6
+  incl_list: [5631, 5632, 5633, 5634, 5636, 5640, 5648, 5664, 5696, 5760]
+  meas: ['freq']
+  sim_envs: [ff_125]
+  freq_sim_periods: 8000
+  skip_dead_min_code: true
+  min_code_flag: false
+  make_model: false
+  estimate: false
+  serialize: false
+  plot_res: false
+  plot_df: false
+  total_pts: 0
+  pts_per_coarse: 8
+  extra_loads:
+    - {pin: 'fine_shift<0>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<1>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<2>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<3>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<4>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<5>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<6>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<7>', type: vdc, value: '0'}
+    - {pin: 'fine_shift<8>', type: vdc, value: '0'}
+  tbm_specs:
+    pwr_domain:
+      Stage: [VSS, VDD_max]
+      VDD: [VSS, VDD_max]
+      VDDH: [VSS, VDD_max]
+      Vinit: [VSS, VDD]
+      columnSelect: [VSS, VDD_max]
+      rowSelect: [VSS, VDD_max]
+      fcw_fine: [VSS, VDD_max]
+      fine_shift: [VSS, VDD_max]
+    sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+      t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 120e-9, t_init: 1e-12}
+    sup_values:
+      VDD_max: {ff_125: 1.8}
+      VDD_min: {ff_125: 1.5}
+      VSS: 0.0
+  tran_options: {errpreset: conservative}

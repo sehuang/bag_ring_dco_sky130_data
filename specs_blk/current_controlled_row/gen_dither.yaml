@@ -1,5 +1,5 @@
 lay_class: bag.layout.util.IPMarginTemplate
-impl_lib: AAAFOO_TEST_DCOCELLS
+impl_lib: AAAFOO_DITHER_ONLY
 impl_cell: AA_current_controlled_row_dither
 root_dir: gen_outputs/ring_dco_stdcells/AA_current_controlled_row_dither
 model_supply_wrap_mode: TOP

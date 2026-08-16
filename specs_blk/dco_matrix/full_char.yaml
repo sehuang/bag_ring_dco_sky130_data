@@ -1,0 +1,155 @@
+# 3-corner ("full_char") matrix DCO design-space characterization.
+#
+# Mirrors dsn.yaml (the TT-only matrix dsn_cell spec, dsn_class/geometry/sweep/meas identical)
+# but characterizes across ALL 3 signoff corners instead of tt only. The current design point
+# converged on tt-only char and is therefore corner-blind -- that is why the realized DCO under-
+# covers the band at ss (extracted ss fmax ~421 MHz vs the 500 MHz-1.1 GHz band); see the on-tool
+# fine-char results. Standing up this corner-aware char DB lets the design point be re-converged
+# against all corners.
+#
+# Changes vs dsn.yaml (everything else is verbatim):
+#   * root_dir  -> gen_outputs/full_char   (NEW; does not collide with the tt char's dco_final3)
+#   * impl_lib  -> AAAFOO_DCO_FULLCHAR     (NEW; avoids clobbering AAAFOO_TEST_DCOCELLOPT)
+#   * env_list  -> [ss_100, tt_25, ff_m40] (the 3 hammer signoff corners; was [tt_25])
+#   * sup_values-> defined for ss_100 / tt_25 / ff_m40 at their signoff voltages
+#
+# CONFIRM BEFORE RUNNING (design-methodology choices, easy to tweak):
+#   - Corner voltages: VDD_max = ss_100C 1.60 / tt_025C 1.80 / ff_n40C 1.95 V (from the hammer
+#     corner names; resolved correctly on-tool in the fine-char run). VDD_min held ~0.2 V below
+#     VDD_max per corner (ss 1.4 / tt 1.6 / ff 1.75) for supply-range margining (per the user).
+#   - f_max constraint stays 1.1 GHz; the optimizer will now have to meet it across ALL corners
+#     (incl. ss) -- that is the corner-aware redesign intent.
+#   - This is a SCHEMATIC-level design sweep like the original (extraction-awareness is a separate
+#     axis: the extracted ~2x ring-node-RC slowdown won't appear here unless dsn_cell is run with
+#     -x). Run with -x for extraction-aware corner char (much longer).
+dsn_class: bag_ring_dco.design.ring_dco_optimizer.RingDCODesigner
+root_dir: gen_outputs/full_char
+impl_lib: AAAFOO_DCO_FULLCHAR
+
+dsn_params:
+  gen_specs: data/bag_ring_dco/specs_blk/dco_matrix/dsn_gen.yaml
+  dsn_basename: dsn_dco_2026
+  show_plots: false
+  skip_monotone: true
+  skip_max_f: true
+  skip_min_f: true
+  signoff: true
+  handoff: true
+
+  opt_specs:
+    rtol: 0.05
+    spec_constraints:
+      f_min: [null, null]
+      f_max: [1.1e9, null]
+    var_constraints:
+      rows: [3, null]
+      seg: [2, null]
+      stages: [3, null]
+      col_m: [1, null]
+    opt: [rms_jitter, False]
+
+  dsn_fixed_params:
+    c_load: 1e-15
+
+  dsn_swp_params:
+    rows: {start: 2, stop: 30, num: 5}
+    col_m: {start: 1, stop: 4, num: 4}
+    stages: {start: 3, stop: 7, num: 3}
+    seg: {start: 2, stop: 26, num: 4}
+
+  env_list: [ss_100, tt_25, ff_m40]
+
+  meas_params:
+    debug: False
+    min_code_flag: false
+    # [full-char-runner 2026-06-27, autonomy] (a) tolerate single PSS/Spectre non-convergence
+    # (NaN that code,corner) instead of aborting the whole sweep. Commit a9dcf32, refactor/ictl-row.
+    skip_pss_nonconverge: true
+    # [full-char-runner 2026-06-28, sehuang-approved] per-sim wall-clock timeout (commit 57cbb6e,
+    # refactor/ictl-row). Kills a wedged PSS/PNoise spectre and routes it into skip_pss_nonconverge ->
+    # NaN that (code,corner) + continue. 5400s/90min: clears observed ~50min healthy large-geometry
+    # pnoise with margin, well below the 14-15h hang signature that stalled run2. Tunable.
+    pnoise_sim_timeout: 5400
+    plot_df: true
+    plot_res: false
+    serialize: true
+    max_attempts: 3
+    meas: ['freq', 'pnoise']
+    ramp_vdd: true
+    estimate: true
+    pn_meas_pts: [19]
+    f_targ: 2e9
+    total_pts: 2
+    pts_per_coarse: 1
+    model_type: 'pchip'
+    return_targ_code: true
+    signoff_options:
+      coverage: 0.5
+      total_points: 50
+    sweep_options:
+      type: LOG
+      start: 1e3
+      stop: 1e10
+      num: 100
+    export_lay: True
+    tbm_specs:
+      pwr_domain:
+        Stage: [VSS, VDD_max]
+        VDD: [VSS, VDD_min]
+        VDDH: [VSS, VDD_max]
+        Vinit: [VSS, VDD]
+        columnSelect: [VSS, VDD_max]
+        rowSelect: [VSS, VDD_max]
+        fcw_fine: [VSS, VDD_max]
+      sim_params: {c_load: 2e-14, t_d: 3e-11, t_d_div: 5e-11, t_per: 8e-11, t_rf: 1e-12,
+        t_rst: 1e-11, t_rst_rf: 0.0, t_sim: 100e-09, t_init: 1e-12}
+      sup_values:
+        # Per-corner PVT, VDD_min held ~0.2 V below VDD_max for supply-range margining (user's call).
+        VDD_max: {ss_100: 1.6, tt_25: 1.8, ff_m40: 1.95}
+        VDD_min: {ss_100: 1.4, tt_25: 1.6, ff_m40: 1.75}
+        VSS: 0.0
+    pss_options:
+      harms: 25
+      errpreset: conservative
+      autotstab: yes
+      tstab: 0.0
+      autosteady: 2
+      saveinit: yes
+      ic: node
+      # [full-char-runner 2026-06-27, autonomy] (b) sigrampup starts PSS from a real DC OP for
+      # the unseeded stiff nodes ("everything at 0 V" amplifier); low-risk, no phase-noise accuracy
+      # trade. Now actually honored after commit 44b1e32 (skipdc was hardcoded 'yes' before).
+      skipdc: sigrampup
+      write: "pss_ns"
+      writefinal: "pss_final"
+      swapfile: "pss_swap"
+      # [full-char-runner 2026-06-28, sehuang-approved] readpss + writepss DROPPED. No speedup in this
+      # flow: fresh per-corner sim dirs => no pre-existing pss_result to warm-start from (log shows no
+      # "reading PSS" msg); the fast PSS (1 shooting-Newton iter, ~97s) is autotstab+tstab+ic.txt, not
+      # readpss. writepss wrote a ~500MB pss_result per corner that nothing consumes (pnoise uses the
+      # in-memory PSS). And readpss is a retry footgun: with max_attempts:3, a re-run in the same dir
+      # would readpss the prior attempt's stale pss_result = the "only good for the same circuit"
+      # autonomous reuse spectre explicitly warns is unreliable. (NOT the hang cure -- see timeout fix.)
+      checkpss: yes
+      method: gear2only
+      tstabmethod: gear2only
+      relref: alllocal
+      inexactNewton: yes
+      annotate: steps
+      ppv: no
+      cmin: 10e-18
+      gmin: 1e-15
+      oscic: skip
+      useprevic: ns
+      maxperiods: 50
+    pnoise_options:
+      start: 1e3
+      stop: 1e10
+      annotate: steps
+      sweeptype: relative
+      relharmnum: 5
+      maxsideband: 15
+    tran_options:
+      readic: "ic.txt"
+      errpreset: conservative
+      skipdc: yes
