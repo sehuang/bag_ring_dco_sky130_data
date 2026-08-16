@@ -48,7 +48,7 @@ params:
     rung_row: true
     narrow_rung: true
     rung_cell_v2: true
-    nbits: 4
+    rung_nbits: 4
 
     ictl_params:
       fine_fcw_width: 5

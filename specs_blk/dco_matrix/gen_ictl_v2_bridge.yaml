@@ -43,7 +43,7 @@ params:
     debug: false
     lvl_shifted: true
     ictl_v2: true
-    nbits: 9  # B2 bridge: array the XDITHER slot into 9 thermometer rungs (7 active + 2 spare)
+    rung_nbits: 9  # B2 bridge: array the XDITHER slot into 9 thermometer rungs (7 active + 2 spare)
 
     ictl_params:
       fine_fcw_width: 6

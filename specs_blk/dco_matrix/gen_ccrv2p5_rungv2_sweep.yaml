@@ -48,7 +48,7 @@ params:
     narrow_rung: true
     rung_cell_v2: true
     rung_tinv_seg: 1
-    nbits: 8          # capped at rung_row_capacity-1 (~8); fine_shift<0..7> exported (nbits>1)
+    rung_nbits: 8          # capped at rung_row_capacity-1 (~8); fine_shift<0..7> exported (nbits>1)
 
     ictl_params:
       fine_fcw_width: 5
